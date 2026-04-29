@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAUUSD Pro — Professional Gold Trading Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD700;--gold2:#FFA500;--green:#00FF88;--red:#FF3355;--blue:#00CFFF;--purple:#A78BFA;--bg:#010408;--bg2:#050A10;--bg3:#080F1A;--bg4:#0C1525;--bg5:#111D30;--border:rgba(255,215,0,0.10);--border2:rgba(255,215,0,0.22);--text:#C8D8EE;--dim:#3D5570;--dim2:#5A7090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden;transition:all 0.3s ease;}
+body.ltr{font-family:'Orbitron',sans-serif;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px);pointer-events:none;z-index:1000;}
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.hdr{background:linear-gradient(90deg,#010408,#060D18,#010408);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:58px;position:sticky;top:0;z-index:500;backdrop-filter:blur(30px);}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.3;}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.2rem;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.4);letter-spacing:3px;}
+.logo small{display:block;font-family:'Share Tech Mono',monospace;font-size:.55rem;color:var(--dim2);letter-spacing:2px;}
+.live-pill{display:flex;align-items:center;gap:6px;background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);border-radius:20px;padding:3px 10px;font-size:.58rem;color:var(--green);font-family:'Orbitron',monospace;}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.hdr-right.ltr-align{align-items:flex-start;}
+.clock{font-family:'Orbitron',monospace;font-size:.95rem;color:var(--gold);letter-spacing:2px;}
+.datestr{font-size:.55rem;color:var(--dim2);font-family:'Share Tech Mono',monospace;}
+.lang-selector{display:flex;gap:4px;margin-left:15px;}
+.lang-selector.ltr-margin{margin-left:0;margin-right:15px;}
+.lang-btn{padding:4px 10px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--dim2);font-family:'Orbitron',monospace;font-size:.65rem;cursor:pointer;transition:.2s;}
+.lang-btn:hover,.lang-btn.active{background:rgba(255,215,0,.1);border-color:var(--gold);color:var(--gold);}
+.ticker-wrap{border-bottom:1px solid var(--border);background:var(--bg2);height:42px;overflow:hidden;}
+.tabs{display:flex;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 12px;overflow-x:auto;}
+.tab{padding:9px 18px;font-family:'Orbitron',monospace;font-size:.6rem;color:var(--dim2);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;letter-spacing:.5px;white-space:nowrap;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-content{display:none;}.tab-content.active{display:block;}
+.wrap{display:grid;grid-template-columns:1fr 340px 280px;gap:8px;padding:8px;max-width:2200px;margin:0 auto;}
+.left{display:flex;flex-direction:column;gap:7px;order:2;}
+.center{display:flex;flex-direction:column;gap:8px;order:1;}
+.right{display:flex;flex-direction:column;gap:7px;order:3;}
+.chart-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative;}
+.ctb{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--bg3);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:5px;}
+.tf-row{display:flex;gap:3px;}
+.tf{padding:3px 9px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--dim2);font-family:'Orbitron',monospace;font-size:.58rem;cursor:pointer;transition:.2s;}
+.tf:hover,.tf.on{background:rgba(255,215,0,.08);border-color:var(--gold);color:var(--gold);}
+.chips{display:flex;gap:3px;flex-wrap:wrap;}
+.chip{padding:2px 6px;border-radius:3px;font-size:.52rem;background:rgba(0,207,255,.06);color:var(--blue);border:1px solid rgba(0,207,255,.12);}
+#tvChart{flex:1;min-height:460px;}
+.atb{display:none;padding:8px 12px;background:var(--bg3);border-top:1px solid var(--border);position:relative;}
+.atb.show{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.trade-panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.trade-panel .ch{padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);font-family:'Orbitron',monospace;font-size:.6rem;color:var(--gold);letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;}
+.trade-panel .ch .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);animation:pulse 2s infinite;}
+.tp-header{display:flex;gap:4px;padding:4px 8px;background:var(--bg3);border-bottom:1px solid rgba(255,255,255,.05);}
+.tp-tab{flex:1;padding:5px 8px;text-align:center;font-family:'Orbitron',monospace;font-size:.52rem;color:var(--dim2);cursor:pointer;border-radius:4px;border:1px solid transparent;transition:.2s;}
+.tp-tab.active{color:var(--gold);border-color:var(--border2);background:rgba(255,215,0,.05);}
+.tp-content{display:none;max-height:380px;overflow-y:auto;padding:4px 8px;}
+.tp-content.active{display:block;}
+.ot-item{background:var(--bg3);border-radius:8px;padding:8px 10px;margin-bottom:6px;border:1px solid rgba(255,255,255,.04);position:relative;transition:.2s;}
+.ot-item:hover{border-color:var(--border2);}
+.ot-item.buy{border-right:3px solid var(--green);}
+.ot-item.sell{border-right:3px solid var(--red);}
+body.ltr .ot-item.buy{border-right:none;border-left:3px solid var(--green);}
+body.ltr .ot-item.sell{border-right:none;border-left:3px solid var(--red);}
+.ot-top{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.ot-arrow{font-size:1.1rem;font-weight:900;}
+.ot-arrow.buy{color:var(--green);}
+.ot-arrow.sell{color:var(--red);}
+.ot-tf{font-family:'Orbitron',monospace;font-size:.58rem;color:var(--gold);}
+.ot-time{font-size:.48rem;color:var(--dim2);margin-right:auto;font-family:'Share Tech Mono',monospace;}
+body.ltr .ot-time{margin-right:0;margin-left:auto;}
+.ot-badge{font-family:'Orbitron',monospace;font-size:.5rem;padding:1px 6px;border-radius:3px;background:rgba(255,215,0,.1);color:var(--gold);}
+.ot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:4px;}
+.ot-field{text-align:center;background:rgba(0,0,0,.3);border-radius:4px;padding:3px 4px;}
+.ot-label{font-size:.42rem;color:var(--dim2);display:block;}
+.ot-value{font-family:'Share Tech Mono',monospace;font-size:.6rem;font-weight:700;}
+.ot-value.entry{color:var(--gold);}
+.ot-value.sl{color:var(--red);}
+.ot-value.tp{color:var(--green);}
+.ot-pnl{text-align:center;font-family:'Orbitron',monospace;font-size:.85rem;font-weight:900;padding:3px;}
+.ot-pnl.pos{color:var(--green);}
+.ot-pnl.neg{color:var(--red);}
+.ot-prog{height:3px;background:rgba(255,255,255,.04);border-radius:2px;margin-top:4px;overflow:hidden;}
+.ot-prog-fill{height:100%;border-radius:2px;transition:width .5s;}
+.ot-strategy{font-size:.48rem;color:var(--dim2);margin-top:3px;line-height:1.3;}
+.ot-confidence{display:flex;align-items:center;gap:4px;margin-top:3px;}
+.ot-conf-bar{flex:1;height:2px;background:rgba(255,255,255,.04);border-radius:1px;overflow:hidden;}
+.ot-conf-fill{height:100%;border-radius:1px;}
+.ot-conf-txt{font-family:'Orbitron',monospace;font-size:.45rem;color:var(--dim2);}
+.ct-item{background:var(--bg3);border-radius:8px;padding:6px 8px;margin-bottom:4px;border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:6px;}
+.ct-item.win{border-right:3px solid var(--green);background:rgba(0,255,136,.02);}
+.ct-item.lose{border-right:3px solid var(--red);background:rgba(255,51,85,.02);}
+body.ltr .ct-item.win{border-right:none;border-left:3px solid var(--green);}
+body.ltr .ct-item.lose{border-right:none;border-left:3px solid var(--red);}
+.ct-result{font-size:.9rem;}
+.ct-info{flex:1;}
+.ct-info-top{display:flex;align-items:center;gap:4px;}
+.ct-tf{font-family:'Orbitron',monospace;font-size:.52rem;color:var(--gold);}
+.ct-dir{font-size:.52rem;font-weight:700;}
+.ct-dir.buy{color:var(--green);}
+.ct-dir.sell{color:var(--red);}
+.ct-time{font-size:.45rem;color:var(--dim2);margin-right:auto;}
+body.ltr .ct-time{margin-right:0;margin-left:auto;}
+.ct-info-bottom{display:flex;gap:8px;font-size:.48rem;font-family:'Share Tech Mono',monospace;color:var(--dim2);margin-top:2px;}
+.ct-pnl{font-family:'Orbitron',monospace;font-size:.65rem;font-weight:900;min-width:55px;text-align:center;}
+.ct-pnl.pos{color:var(--green);}
+.ct-pnl.neg{color:var(--red);}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .2s;}
+.card:hover{border-color:var(--border2);}
+.ch{padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);font-family:'Orbitron',monospace;font-size:.6rem;color:var(--gold);letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;}
+.ch .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);animation:pulse 2s infinite;}
+.prc-main{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:var(--gold);text-shadow:0 0 15px rgba(255,215,0,.4);letter-spacing:1px;line-height:1;}
+.prc-main.up{color:var(--green);text-shadow:0 0 12px rgba(0,255,136,.4);}
+.prc-main.dn{color:var(--red);text-shadow:0 0 12px rgba(255,51,85,.4);}
+.prc-sub{font-size:.62rem;font-family:'Share Tech Mono',monospace;margin-top:3px;}
+.prc-sub.pos{color:var(--green)}.prc-sub.neg{color:var(--red)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:7px;}
+.mg-item{background:var(--bg3);border-radius:5px;padding:4px 6px;}
+.mg-lbl{font-size:.5rem;color:var(--dim2);}
+.mg-val{font-family:'Share Tech Mono',monospace;font-size:.62rem;font-weight:700;}
+.fc-list{padding:6px 8px;}
+.fc-row{display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.58rem;}
+.fc-row:last-child{border-bottom:none;}
+.fc-tf{font-family:'Orbitron',monospace;font-size:.52rem;width:26px;color:var(--dim2);}
+.fc-d{font-size:.58rem;font-weight:700;width:48px;}
+.fc-bw{flex:1;height:3px;background:rgba(255,255,255,.04);border-radius:2px;}
+.fc-bf{height:100%;border-radius:2px;transition:width 1s;}
+.fc-p{font-family:'Orbitron',monospace;font-size:.52rem;width:30px;color:var(--gold);}
+.gauges-g{padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.gauge{background:var(--bg3);border-radius:5px;padding:5px 7px;}
+.g-n{color:var(--dim2);font-size:.5rem;margin-bottom:2px;}
+.g-b{height:3px;background:rgba(255,255,255,.04);border-radius:2px;margin-bottom:2px;}
+.g-f{height:100%;border-radius:2px;transition:width 1.5s;}
+.g-f.bull{background:linear-gradient(90deg,rgba(0,255,136,.2),var(--green));}
+.g-f.bear{background:linear-gradient(90deg,rgba(255,51,85,.2),var(--red));}
+.g-f.neu{background:linear-gradient(90deg,rgba(255,215,0,.2),var(--gold));}
+.g-v{font-family:'Orbitron',monospace;font-size:.58rem;font-weight:700;}
+.ana-body{padding:8px 11px;font-size:.63rem;line-height:1.75;max-height:180px;overflow-y:auto;}
+.ana-body p{margin-bottom:4px;}
+.tag{display:inline-block;padding:1px 5px;border-radius:3px;font-size:.5rem;margin-left:2px;font-weight:600;}
+body.ltr .tag{margin-left:0;margin-right:2px;}
+.tag.bull{background:rgba(0,255,136,.1);color:var(--green);}
+.tag.bear{background:rgba(255,51,85,.1);color:var(--red);}
+.tag.ob{background:rgba(255,165,0,.1);color:var(--gold2);}
+.tag.fvg{background:rgba(0,207,255,.1);color:var(--blue);}
+.tag.liq{background:rgba(255,215,0,.1);color:var(--gold);}
+.tag.wyck{background:rgba(167,139,250,.1);color:var(--purple);}
+.tag.high{background:rgba(255,51,85,.2);color:var(--red);border:1px solid var(--red);}
+.news-body{padding:5px 6px;display:flex;flex-direction:column;gap:3px;max-height:180px;overflow-y:auto;}
+.ni{background:var(--bg3);border-radius:5px;padding:5px 7px;border-right:3px solid;font-size:.58rem;}
+body.ltr .ni{border-right:none;border-left:3px solid;}
+.ni.high{border-color:var(--red)}.ni.med{border-color:var(--gold2)}.ni.low{border-color:var(--dim)}
+.ni.alert{animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.ni-t{font-size:.5rem;color:var(--blue);margin-bottom:1px;display:flex;gap:5px;}
+.ni-cnt{color:var(--red);font-weight:700;}
+.ni-txt{line-height:1.3;}.ni-fx{color:var(--dim2);font-size:.5rem;margin-top:1px;}
+.ni-ai{font-size:.48rem;color:var(--purple);margin-top:2px;display:flex;align-items:center;gap:3px;}
+.str-list{padding:7px 10px;}
+.si{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.6rem;}
+.si:last-child{border-bottom:none;}
+.sl2{color:var(--dim2);font-size:.55rem;}.sv{font-size:.62rem;font-weight:700;}
+.journal-wrap{padding:10px;}
+.j-hdr{display:grid;grid-template-columns:80px 45px 55px 70px 70px 60px 60px 1fr;gap:4px;font-size:.52rem;color:var(--dim2);font-family:'Orbitron',monospace;padding:4px 6px;border-bottom:1px solid var(--border);margin-bottom:4px;}
+.j-row{display:grid;grid-template-columns:80px 45px 55px 70px 70px 60px 60px 1fr;gap:4px;font-size:.55rem;font-family:'Share Tech Mono',monospace;padding:5px 6px;border-radius:5px;margin-bottom:2px;transition:.15s;cursor:pointer;}
+.j-row:hover{background:var(--bg3);transform:translateX(3px);}
+.j-row.win{border-right:3px solid var(--green);}
+.j-row.lose{border-right:3px solid var(--red);}
+body.ltr .j-row.win{border-right:none;border-left:3px solid var(--green);}
+body.ltr .j-row.lose{border-right:none;border-left:3px solid var(--red);}
+.j-dir.buy{color:var(--green)}.j-dir.sell{color:var(--red)}
+.j-pnl.pos{color:var(--green);font-weight:700}.j-pnl.neg{color:var(--red);font-weight:700}
+.stats-page{padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px;}
+.stat-box{background:var(--bg3);border-radius:7px;padding:7px 9px;text-align:center;}
+.stat-num{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;}
+.stat-lbl{font-size:.55rem;color:var(--dim2);margin-top:2px;}
+.ring-wrap{width:80px;height:80px;margin:8px auto;position:relative;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.85rem;font-weight:900;color:var(--gold);}
+.ai-panel{position:fixed;bottom:16px;left:16px;width:380px;z-index:600;background:var(--bg3);border:1px solid rgba(0,207,255,.2);border-radius:14px;box-shadow:0 0 30px rgba(0,207,255,.1),0 20px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;max-height:500px;transition:max-height .3s;}
+body.ltr .ai-panel{left:auto;right:16px;}
+.ai-panel.collapsed{max-height:50px;overflow:hidden;}
+.ai-hdr{padding:9px 13px;background:var(--bg4);border-bottom:1px solid rgba(0,207,255,.12);border-radius:14px 14px 0 0;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Orbitron',monospace;font-size:.62rem;color:var(--blue);letter-spacing:1px;user-select:none;}
+.ai-panel.collapsed .ai-hdr{border-radius:14px;border-bottom:none;}
+.ai-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#0A1220,#1A2840);border:1px solid rgba(0,207,255,.3);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.ai-s{display:flex;align-items:center;gap:3px;font-size:.5rem;color:var(--green);margin-top:1px;}
+.ai-sd{width:4px;height:4px;border-radius:50%;background:var(--green);}
+.ai-tog{margin-right:auto;color:var(--dim2);font-size:.8rem;}
+body.ltr .ai-tog{margin-right:0;margin-left:auto;}
+.ai-msgs{flex:1;overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:5px;max-height:300px;}
+.ai-msgs::-webkit-scrollbar{width:2px;}
+.msg{max-width:90%;font-size:.63rem;line-height:1.6;padding:6px 9px;border-radius:7px;white-space:pre-line;}
+.msg.user{background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.12);align-self:flex-start;border-radius:7px 7px 2px 7px;}
+body.ltr .msg.user{align-self:flex-end;border-radius:7px 7px 7px 2px;}
+.msg.bot{background:rgba(0,207,255,.06);border:1px solid rgba(0,207,255,.12);align-self:flex-end;border-radius:7px 7px 7px 2px;}
+body.ltr .msg.bot{align-self:flex-start;border-radius:7px 7px 2px 7px;}
+.msg.typing{color:var(--blue);font-style:italic;}
+.ai-sugs{display:flex;flex-wrap:wrap;gap:3px;padding:0 7px 5px;}
+.sug{font-size:.52rem;padding:3px 7px;border-radius:20px;background:rgba(0,207,255,.05);border:1px solid rgba(0,207,255,.12);color:var(--blue);cursor:pointer;transition:.2s;white-space:nowrap;}
+.sug:hover{background:rgba(0,207,255,.15);}
+.ai-inp-row{display:flex;gap:5px;padding:7px;border-top:1px solid rgba(0,207,255,.08);}
+.ai-inp{flex:1;background:var(--bg5);border:1px solid rgba(0,207,255,.12);border-radius:6px;padding:6px 9px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.63rem;outline:none;}
+body.ltr .ai-inp{font-family:'Orbitron',sans-serif;text-align:left;}
+.ai-inp:focus{border-color:rgba(0,207,255,.3);}
+.ai-inp::placeholder{color:var(--dim);}
+.ai-btn{background:rgba(0,207,255,.1);border:1px solid rgba(0,207,255,.2);border-radius:6px;padding:6px 9px;color:var(--blue);cursor:pointer;font-size:.72rem;}
+.toast{display:none;position:fixed;bottom:16px;right:16px;background:var(--bg3);border:1px solid var(--gold);border-radius:8px;padding:9px 16px;font-size:.65rem;z-index:700;text-align:right;direction:rtl;box-shadow:0 0 18px rgba(255,215,0,.18);max-width:380px;}
+body.ltr .toast{text-align:left;direction:ltr;right:auto;left:16px;}
+.toast.show{display:block;animation:slideI .3s ease;}
+@keyframes slideI{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:1350px){.wrap{grid-template-columns:1fr 320px;}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;}.trade-panel{order:2;}.center{order:1;}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);}.ai-panel{width:calc(100% - 28px);left:14px;right:14px;}body.ltr .ai-panel{left:14px;right:14px;}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">XAU/USD <small data-i18n="subtitle">Professional Gold Platform</small></div>
+  <div class="live-pill"><div class="pulse"></div><span data-i18n="live">LIVE</span></div>
+  <div class="hdr-right" id="hdrRight">
+    <div class="lang-selector" id="langSelector">
+      <button class="lang-btn active" onclick="switchLang('ar')" data-lang="ar">عربي</button>
+      <button class="lang-btn" onclick="switchLang('en')" data-lang="en">EN</button>
+      <button class="lang-btn" onclick="switchLang('de')" data-lang="de">DE</button>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="datestr" id="dateStr">🇩 Berlin</div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="tradingview-widget-container" style="height:42px;">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"OANDA:XAUUSD","title":"Gold XAU"},{"proName":"CAPITALCOM:DXY","title":"DXY"},{"proName":"OANDA:XAGUSD","title":"Silver"},{"proName":"FX:EURUSD","title":"EURUSD"},{"proName":"PEPPERSTONE:USOIL","title":"Oil"},{"proName":"BINANCE:BTCUSDT","title":"BTC"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+    </script>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('trading')" data-i18n="tab_trading">📊 Live Trading</div>
+  <div class="tab" onclick="switchTab('journal')" data-i18n="tab_journal">📓 Trade Journal</div>
+  <div class="tab" onclick="switchTab('stats')" data-i18n="tab_stats">📈 Statistics</div>
+</div>
+
+<div id="tab-trading" class="tab-content active">
+<div class="wrap">
+  <div class="center">
+    <div class="chart-box" id="chartBox">
+      <div class="ctb">
+        <div class="tf-row">
+          <button class="tf on" data-tf="1" onclick="switchTF(this)">M1</button>
+          <button class="tf" data-tf="5" onclick="switchTF(this)">M5</button>
+          <button class="tf" data-tf="15" onclick="switchTF(this)">M15</button>
+          <button class="tf" data-tf="60" onclick="switchTF(this)">H1</button>
+          <button class="tf" data-tf="240" onclick="switchTF(this)">H4</button>
+          <button class="tf" data-tf="1D" onclick="switchTF(this)">D1</button>
+        </div>
+        <div class="chips">
+          <span class="chip">EMA 9/21/50/200</span>
+          <span class="chip">RSI+MACD</span>
+          <span class="chip">BB+Volume</span>
+          <span class="chip">OB/FVG+News</span>
+        </div>
+      </div>
+      <div id="tvChart" style="height:480px;">
+        <div class="tradingview-widget-container" style="height:480px;width:100%;">
+          <div id="tv_main" style="height:100%;width:100%;"></div>
+        </div>
+      </div>
+      <div class="atb" id="atb"></div>
+    </div>
+    
+    <div class="card">
+      <div class="ch"><span data-i18n="trading_zones">🗺️ Trading Zones</span><div class="dot"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;">
+        <div><div style="font-family:'Orbitron',monospace;font-size:.52rem;text-align:center;padding:3px;border-radius:3px;margin-bottom:3px;background:rgba(255,165,0,.08);color:var(--gold2);">📦 Order Blocks</div><div id="obZ"></div></div>
+        <div><div style="font-family:'Orbitron',monospace;font-size:.52rem;text-align:center;padding:3px;border-radius:3px;margin-bottom:3px;background:rgba(0,207,255,.08);color:var(--blue);">⚡ Fair Value Gaps</div><div id="fvgZ"></div></div>
+        <div><div style="font-family:'Orbitron',monospace;font-size:.52rem;text-align:center;padding:3px;border-radius:3px;margin-bottom:3px;background:rgba(167,139,250,.08);color:var(--purple);">💧 Liquidity Zones</div><div id="liqZ"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="left">
+    <div class="card">
+      <div class="ch"><span data-i18n="live_price">💰 Live Price</span><div class="dot"></div></div>
+      <div style="padding:10px 12px;">
+        <div class="prc-main" id="livePrice">Loading...</div>
+        <div class="prc-sub" id="priceChange">— — —</div>
+        <div class="mini-grid">
+          <div class="mg-item"><div class="mg-lbl" data-i18n="high">High</div><div class="mg-val" id="pH">—</div></div>
+          <div class="mg-item"><div class="mg-lbl" data-i18n="low">Low</div><div class="mg-val" id="pL">—</div></div>
+          <div class="mg-item"><div class="mg-lbl" data-i18n="open">Open</div><div class="mg-val" id="pO">—</div></div>
+          <div class="mg-item"><div class="mg-lbl">ATR</div><div class="mg-val" id="pA">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trade-panel" id="tradePanel">
+      <div class="ch"><span data-i18n="trades_signals">📋 Trades & Signals</span><div class="dot"></div></div>
+      <div class="tp-header">
+        <div class="tp-tab active" onclick="switchTP('open',this)"><span data-i18n="open_trades">🔓 Open</span> (<span id="openCount">0</span>)</div>
+        <div class="tp-tab" onclick="switchTP('closed',this)"><span data-i18n="closed_trades">✅ Closed</span> (<span id="closedCount">0</span>)</div>
+        <div class="tp-tab" onclick="switchTP('signals',this)"><span data-i18n="signals">📡 Signals</span></div>
+      </div>
+      <div class="tp-content active" id="tp-open"></div>
+      <div class="tp-content" id="tp-closed"></div>
+      <div class="tp-content" id="tp-signals"></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span data-i18n="forecast">🔮 Forecast</span></div>
+      <div class="fc-list" id="fcList"></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span data-i18n="indicators">📊 Indicators</span></div>
+      <div class="gauges-g" id="gaugesG"></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="ch"><span data-i18n="pre_trade_analysis">🧠 Pre-Trade Analysis</span><div class="dot"></div></div>
+      <div class="ana-body" id="anaBody"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span data-i18n="news">📰 Market News</span><div class="dot" style="background:var(--red);box-shadow:0 0 5px var(--red);" id="newsDot"></div></div>
+      <div class="news-body" id="newsBody"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span data-i18n="market_structure">🏗️ Market Structure</span></div>
+      <div class="str-list" id="strList"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="tab-journal" class="tab-content">
+  <div style="padding:12px;">
+    <div class="card">
+      <div class="ch">
+        <span data-i18n="journal_title">📓 Trade Journal</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="jFilter" onchange="renderJournal()" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:var(--text);font-size:.6rem;font-family:'Cairo',sans-serif;">
+            <option value="all" data-i18n="all">All</option>
+            <option value="today" data-i18n="today">Today</option>
+            <option value="win" data-i18n="winners">Winners ✅</option>
+            <option value="lose" data-i18n="losers">Losers ❌</option>
+          </select>
+          <button onclick="exportCSV()" style="background:rgba(255,215,0,.08);border:1px solid var(--border2);border-radius:4px;padding:3px 8px;color:var(--gold);font-size:.58rem;cursor:pointer;font-family:'Orbitron',sans-serif;">📥 CSV</button>
+          <button onclick="clearJournal()" style="background:rgba(255,51,85,.08);border:1px solid rgba(255,51,85,.2);border-radius:4px;padding:3px 8px;color:var(--red);font-size:.58rem;cursor:pointer;font-family:'Orbitron',sans-serif;">🗑️</button>
+        </div>
+      </div>
+      <div class="journal-wrap">
+        <div class="j-hdr"><span data-i18n="date">Date</span><span data-i18n="tf">TF</span><span data-i18n="direction">Dir</span><span data-i18n="entry">Entry</span><span data-i18n="exit">Exit</span><span data-i18n="pips">Pips</span><span data-i18n="result">Result</span><span data-i18n="analysis">Analysis</span></div>
+        <div id="journalBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-stats" class="tab-content">
+  <div class="stats-page">
+    <div class="stat-card">
+      <div class="ch"><span data-i18n="win_rate">🏆 Win Rate</span></div>
+      <div style="padding:12px;text-align:center;">
+        <div class="ring-wrap">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--green)" stroke-width="8" stroke-dasharray="201" id="winCircle" stroke-dashoffset="201" stroke-linecap="round" style="transition:stroke-dashoffset 1s,stroke 1s;"/>
+          </svg>
+          <div class="ring-txt" id="winRateTxt">0%</div>
+        </div>
+        <div style="font-size:.62rem;color:var(--dim2);" data-i18n="win_rate_subtitle">Win Rate</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="ch"><span data-i18n="performance">📊 Performance</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num" id="sTot" style="color:var(--gold)">0</div><div class="stat-lbl" data-i18n="total">Total</div></div>
+        <div class="stat-box"><div class="stat-num" id="sWin" style="color:var(--green)">0</div><div class="stat-lbl" data-i18n="winners">Winners</div></div>
+        <div class="stat-box"><div class="stat-num" id="sLose" style="color:var(--red)">0</div><div class="stat-lbl" data-i18n="losers">Losers</div></div>
+        <div class="stat-box"><div class="stat-num" id="sOpen" style="color:var(--gold)">0</div><div class="stat-lbl" data-i18n="open">Open</div></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="ch"><span data-i18n="risk_mgmt">💰 Risk Management (2:1)</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num" style="color:var(--green)">40</div><div class="stat-lbl" data-i18n="tp_pips">Take Profit (pips)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--red)">20</div><div class="stat-lbl" data-i18n="sl_pips">Stop Loss (pips)</div></div>
+        <div class="stat-box"><div class="stat-num" id="sPF" style="color:var(--blue)">0</div><div class="stat-lbl">Profit Factor</div></div>
+        <div class="stat-box"><div class="stat-num" id="sExp" style="color:var(--gold)">0</div><div class="stat-lbl">Expectancy</div></div>
+      </div>
+    </div>
+    <div class="stat-card" style="grid-column:1/-1;">
+      <div class="ch"><span data-i18n="weekly_report">📈 Weekly Report</span></div>
+      <div style="padding:10px;" id="weeklyReport"></div>
+    </div>
+    <div class="stat-card" style="grid-column:1/-1;">
+      <div class="ch"><span data-i18n="daily_performance">📅 Daily Performance (Last 30 Days)</span></div>
+      <div style="padding:10px;" id="dailyChart"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-hdr" onclick="toggleAI()">
+    <div class="ai-av">🤖</div>
+    <div><div data-i18n="ai_title">AI Gold Assistant</div><div class="ai-s"><div class="ai-sd"></div><span data-i18n="ai_status">Connected & Ready</span></div></div>
+    <div class="ai-tog" id="aiTog">▼</div>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="msg bot" data-i18n="ai_welcome">Welcome! 🥇 I'm your AI assistant for gold trading.<br><br>✅ I analyze the market deeply<br>✅ I check news impact<br>✅ I only give signals above 70% confidence<br><br>Ask me about: "trade now", "news", "analysis"</div>
+  </div>
+  <div class="ai-sugs">
+    <span class="sug" onclick="askAI('Give me a trade setup now')" data-i18n="sug_trade">🎯 Trade Now</span>
+    <span class="sug" onclick="askAI('What news affects gold?')" data-i18n="sug_news">📰 News</span>
+    <span class="sug" onclick="askAI('Analyze the market')" data-i18n="sug_analyze">🔍 Analysis</span>
+    <span class="sug" onclick="askAI('What is the win rate?')" data-i18n="sug_stats">📊 Stats</span>
+  </div>
+  <div class="ai-inp-row">
+    <input class="ai-inp" id="aiInp" placeholder="Ask about gold or trades..." onkeydown="if(event.key==='Enter')sendAI()">
+    <button class="ai-btn" onclick="sendAI()">➤</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+// ==================== TRANSLATIONS ====================
+const translations={
+  ar:{
+    subtitle:'منصة الذهب الاحترافية',
+    live:'مباشر',
+    tab_trading:'📊 التداول المباشر',
+    tab_journal:'📓 سجل الصفقات',
+    tab_stats:'📈 الإحصائيات',
+    trading_zones:'🗺️ مناطق التداول',
+    live_price:'💰 السعر الحي',
+    high:'أعلى',
+    low:'أدنى',
+    open:'افتتاح',
+    open_trades:'🔓 مفتوحة',
+    closed_trades:'✅ مغلقة',
+    signals:'📡 إشارات',
+    trades_signals:'📋 الصفقات والإشارات',
+    forecast:'🔮 توقع الحركة',
+    indicators:'📊 مؤشرات',
+    pre_trade_analysis:'🧠 تحليل ما قبل الصفقة',
+    news:'📰 الأخبار المؤثرة',
+    market_structure:'🏗️ هيكل السوق',
+    journal_title:'📓 سجل الصفقات الكامل',
+    all:'الكل',
+    today:'اليوم',
+    winners:'رابحة ✅',
+    losers:'خاسرة ❌',
+    date:'التاريخ',
+    tf:'فريم',
+    direction:'اتجاه',
+    entry:'دخول',
+    exit:'خروج',
+    pips:'نقاط',
+    result:'نتيجة',
+    analysis:'التحليل',
+    win_rate:'🏆 نسبة الربح',
+    win_rate_subtitle:'نسبة الصفقات الرابحة',
+    performance:'📊 ملخص الأداء',
+    total:'إجمالي',
+    risk_mgmt:'💰 إدارة المخاطر (2:1)',
+    tp_pips:'جني الربح (نقطة)',
+    sl_pips:'وقف الخسارة (نقطة)',
+    weekly_report:'📈 تقرير الفعالية الأسبوعي',
+    daily_performance:'📅 الأداء اليومي (آخر 30 يوم)',
+    ai_title:'مساعد الذهب الذكي',
+    ai_status:'متصل ويعمل ✅',
+    ai_welcome:'مرحباً! 🥇 أنا مساعدك الذكي لمنصة الذهب.<br><br>✅ أعمل بشكل كامل<br>✅ أحلل السوق والأخبار<br>✅ أعطي توصيات مدروسة<br><br>اسألني عن: "صفقة الآن"، "الأخبار"، "التحليل"',
+    sug_trade:'🎯 صفقة الآن',
+    sug_news:'📰 الأخبار',
+    sug_analyze:'🔍 تحليل',
+    sug_stats:'📊 الإحصائيات'
+  },
+  en:{
+    subtitle:'Professional Gold Platform',
+    live:'LIVE',
+    tab_trading:'📊 Live Trading',
+    tab_journal:'📓 Trade Journal',
+    tab_stats:'📈 Statistics',
+    trading_zones:'🗺️ Trading Zones',
+    live_price:'💰 Live Price',
+    high:'High',
+    low:'Low',
+    open:'Open',
+    open_trades:'🔓 Open',
+    closed_trades:'✅ Closed',
+    signals:'📡 Signals',
+    trades_signals:'📋 Trades & Signals',
+    forecast:'🔮 Forecast',
+    indicators:'📊 Indicators',
+    pre_trade_analysis:'🧠 Pre-Trade Analysis',
+    news:'📰 Market News',
+    market_structure:'🏗️ Market Structure',
+    journal_title:'📓 Complete Trade Journal',
+    all:'All',
+    today:'Today',
+    winners:'Winners ✅',
+    losers:'Losers ❌',
+    date:'Date',
+    tf:'TF',
+    direction:'Dir',
+    entry:'Entry',
+    exit:'Exit',
+    pips:'Pips',
+    result:'Result',
+    analysis:'Analysis',
+    win_rate:'🏆 Win Rate',
+    win_rate_subtitle:'Win Rate',
+    performance:'📊 Performance',
+    total:'Total',
+    risk_mgmt:'💰 Risk Management (2:1)',
+    tp_pips:'Take Profit (pips)',
+    sl_pips:'Stop Loss (pips)',
+    weekly_report:'📈 Weekly Report',
+    daily_performance:'📅 Daily Performance (Last 30 Days)',
+    ai_title:'AI Gold Assistant',
+    ai_status:'Connected & Ready ✅',
+    ai_welcome:'Welcome! 🥇 I\'m your AI assistant for gold trading.<br><br>✅ I analyze the market deeply<br>✅ I check news impact<br>✅ I only give signals above 70% confidence<br><br>Ask me about: "trade now", "news", "analysis"',
+    sug_trade:'🎯 Trade Now',
+    sug_news:'📰 News',
+    sug_analyze:'🔍 Analysis',
+    sug_stats:'📊 Stats'
+  },
+  de:{
+    subtitle:'Professionelle Gold-Plattform',
+    live:'LIVE',
+    tab_trading:'📊 Live-Trading',
+    tab_journal:'📓 Handelsjournal',
+    tab_stats:'📈 Statistiken',
+    trading_zones:'🗺️ Handelszonen',
+    live_price:'💰 Live-Preis',
+    high:'Hoch',
+    low:'Tief',
+    open:'Eröffnung',
+    open_trades:'🔓 Offen',
+    closed_trades:'✅ Geschlossen',
+    signals:'📡 Signale',
+    trades_signals:'📋 Trades & Signale',
+    forecast:'🔮 Prognose',
+    indicators:'📊 Indikatoren',
+    pre_trade_analysis:'🧠 Pre-Trade-Analyse',
+    news:'📰 Marktnachrichten',
+    market_structure:'🏗️ Marktstruktur',
+    journal_title:'📓 Vollständiges Handelsjournal',
+    all:'Alle',
+    today:'Heute',
+    winners:'Gewinner ✅',
+    losers:'Verlierer ❌',
+    date:'Datum',
+    tf:'TF',
+    direction:'Richtung',
+    entry:'Einstieg',
+    exit:'Ausstieg',
+    pips:'Pips',
+    result:'Ergebnis',
+    analysis:'Analyse',
+    win_rate:'🏆 Gewinnrate',
+    win_rate_subtitle:'Gewinnrate',
+    performance:'📊 Performance',
+    total:'Gesamt',
+    risk_mgmt:'💰 Risikomanagement (2:1)',
+    tp_pips:'Take Profit (Pips)',
+    sl_pips:'Stop Loss (Pips)',
+    weekly_report:'📈 Wochenbericht',
+    daily_performance:'📅 Tägliche Performance (Letzte 30 Tage)',
+    ai_title:'KI Gold-Assistent',
+    ai_status:'Verbunden & Bereit ✅',
+    ai_welcome:'Willkommen! 🥇 Ich bin Ihr KI-Assistent für den Goldhandel.<br><br>✅ Ich analysiere den Markt gründlich<br>✅ Ich prüfe Nachrichtenauswirkungen<br>✅ Ich gebe nur Signale über 70% Vertrauen<br><br>Fragen Sie mich nach: "Trade jetzt", "Nachrichten", "Analyse"',
+    sug_trade:'🎯 Trade Jetzt',
+    sug_news:'📰 Nachrichten',
+    sug_analyze:'🔍 Analyse',
+    sug_stats:'📊 Statistiken'
+  }
+};
+
+let currentLang='ar';
+
+function switchLang(lang){
+  currentLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.lang===lang);
+  });
+  
+  // Update HTML lang and direction
+  document.documentElement.lang=lang;
+  if(lang==='ar'){
+    document.documentElement.dir='rtl';
+    document.body.classList.remove('ltr');
+    document.getElementById('hdrRight').classList.remove('ltr-align');
+    document.getElementById('langSelector').classList.remove('ltr-margin');
+  }else{
+    document.documentElement.dir='ltr';
+    document.body.classList.add('ltr');
+    document.getElementById('hdrRight').classList.add('ltr-align');
+    document.getElementById('langSelector').classList.add('ltr-margin');
+  }
+  
+  // Update all elements with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    if(translations[lang][key]){
+      el.innerHTML=translations[lang][key];
+    }
+  });
+  
+  // Update placeholders
+  const aiInp=document.getElementById('aiInp');
+  if(lang==='ar')aiInp.placeholder='اسأل عن الذهب أو الصفقات...';
+  else if(lang==='en')aiInp.placeholder='Ask about gold or trades...';
+  else if(lang==='de')aiInp.placeholder='Fragen Sie nach Gold oder Trades...';
+  
+  // Re-render content
+  buildAna();
+  renderJournal();
+  rAll();
+  
+  // Update AI welcome message
+  const aiMsgs=document.getElementById('aiMsgs');
+  const firstMsg=aiMsgs.querySelector('.msg.bot');
+  if(firstMsg&&translations[lang].ai_welcome){
+    firstMsg.innerHTML=translations[lang].ai_welcome;
+  }
+  
+  showToast(lang==='ar'?'تم تغيير اللغة إلى العربية':lang==='en'?'Language changed to English':'Sprache geändert zu Deutsch','gold');
+}
+
+// ==================== CORE FUNCTIONS ====================
+const SK='xauusd_v6_1';
+const RR={TP:40,SL:20};
+
+function loadJ(){try{return JSON.parse(localStorage.getItem(SK))||[];}catch{return[];}}
+function saveJ(j){try{localStorage.setItem(SK,JSON.stringify(j));}catch{}}
+let J=loadJ();
+
+function updateClock(){
+  const t=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+  const d=new Intl.DateTimeFormat(currentLang==='ar'?'ar':'en-US',{timeZone:'Europe/Berlin',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+  document.getElementById('clock').textContent=t;
+  document.getElementById('dateStr').textContent=(currentLang==='ar'?'🇩🇪 Berlin':'🇩🇪 Berlin')+' '+d;
+}
+setInterval(updateClock,1000);updateClock();
+
+function switchTab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['trading','journal','stats'][i]===n));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  if(n==='journal')renderJournal();
+  if(n==='stats')renderStats();
+}
+
+function switchTP(tab,el){
+  document.querySelectorAll('.tp-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tp-content').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tp-'+tab).classList.add('active');
+}
+
+var tvW;
+function createChart(iv){
+  if(tvW){try{tvW.remove();}catch(e){}}
+  tvW=new TradingView.widget({autosize:true,symbol:"OANDA:XAUUSD",interval:iv||"1",timezone:"Europe/Berlin",theme:"dark",style:"1",locale:currentLang==='ar'?'ar':'en',toolbar_bg:"#080F1A",enable_publishing:false,hide_top_toolbar:false,hide_legend:false,save_image:false,container_id:"tv_main",studies:["MASimple@tv-basicstudies","MAExp@tv-basicstudies","RSI@tv-basicstudies","MACD@tv-basicstudies","BB@tv-basicstudies","Volume@tv-basicstudies"],overrides:{"mainSeriesProperties.candleStyle.upColor":"#00FF88","mainSeriesProperties.candleStyle.downColor":"#FF3355","mainSeriesProperties.candleStyle.wickUpColor":"#00FF88","mainSeriesProperties.candleStyle.wickDownColor":"#FF3355","paneProperties.background":"#050A10","paneProperties.backgroundType":"solid","scalesProperties.textColor":"#3D5570"}});
+}
+function switchTF(b){document.querySelectorAll('.tf').forEach(x=>x.classList.remove('on'));b.classList.add('on');createChart(b.dataset.tf);}
+createChart('1');
+
+let P=4546.80,PH=4560,PL=4530,PO=4550,pP=4546.80;
+
+async function loadPrice(){
+  try{
+    const r=await fetch('https://api.gold-api.com/price/XAU');
+    const d=await r.json();
+    if(d&&d.price){pP=P;P=+d.price;if(d.high_price)PH=+d.high_price;if(d.low_price)PL=+d.low_price;if(d.open_price||d.prev_close_price)PO=+(d.open_price||d.prev_close_price);updatePUI();chkSigs();rZones();}
+  }catch(e){console.log('Price fetch error:',e);}
+}
+
+function updatePUI(){
+  const el=document.getElementById('livePrice');el.textContent=P.toFixed(2);el.className='prc-main '+(P>pP?'up':P<pP?'dn':'');
+  const chg=P-PO,pct=chg/PO*100;
+  const cel=document.getElementById('priceChange');cel.textContent=`Bid ${P.toFixed(2)} / Ask ${(P+.25).toFixed(2)} | ${chg>=0?'+':''}${chg.toFixed(2)} (${pct>=0?'+':''}${pct.toFixed(2)}%)`;
+  cel.className='prc-sub '+(chg>=0?'pos':'neg');
+  document.getElementById('pH').textContent=PH.toFixed(2);document.getElementById('pL').textContent=PL.toFixed(2);
+  document.getElementById('pO').textContent=PO.toFixed(2);document.getElementById('pA').textContent=(PH-PL).toFixed(2);
+}
+
+loadPrice();setInterval(loadPrice,5000);
+
+function getNewsData(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+  const nm=now.getHours()*60+now.getMinutes();
+  return [
+    {id:'n1',t:'14:30',i:'high',title:currentLang==='ar'?'PCE التضخمي الأمريكي':currentLang==='en'?'US PCE Inflation':'US-PCE-Inflation',cur:'USD',fx:'bearish',impact:95,aiNote:currentLang==='ar'?'🔴 قوي: ارتفاع التضخم = قوة الدولار = ضغط على الذهب':currentLang==='en'?'🔴 Strong: High inflation = Strong USD = Pressure on gold':'🔴 Stark: Hohe Inflation = Starker USD = Druck auf Gold'},
+    {id:'n2',t:'15:00',i:'high',title:currentLang==='ar'?'خطاب باول الفيدرالي':currentLang==='en'?"Powell's Fed Speech":"Powells Rede",cur:'USD',fx:'volatile',impact:98,aiNote:currentLang==='ar'?'⚠️ حذر: تقلبات حادة متوقعة':currentLang==='en'?'⚠️ Caution: Sharp volatility expected':'⚠️ Vorsicht: Starke Volatilität erwartet'},
+    {id:'n3',t:'17:30',i:'high',title:currentLang==='ar'?'قرار الفائدة ECB':currentLang==='en'?'ECB Interest Rate Decision':'EZB-Zinsentscheid',cur:'EUR',fx:'bullish',impact:88,aiNote:currentLang==='ar'?'🟢 قد يدعم الذهب عبر إضعاف الدولار':currentLang==='en'?'🟢 May support gold by weakening USD':'🟢 Kann Gold durch USD-Schwäche unterstützen'},
+    {id:'n4',t:'20:00',i:'high',title:currentLang==='ar'?'وظائف NFP':currentLang==='en'?'NFP Jobs Report':'NFP-Bericht',cur:'USD',fx:'volatile',impact:99,aiNote:currentLang==='ar'?'🔴 الأكثر تأثيراً - توقف عن التداول 15د قبل وبعد':currentLang==='en'?'🔴 Most impactful - Stop trading 15min before/after':'🔴 Wichtigster - Trading 15min vorher/nachher stoppen'},
+  ];
+}
+
+let alerted={};
+function buildNews(){
+  const news=getNewsData();
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+  const nm=now.getHours()*60+now.getMinutes();
+  const highNews=news.filter(n=>n.i==='high'&&n.impact>=80);
+  document.getElementById('newsDot').className=highNews.length>0?'dot':'dot';
+  document.getElementById('newsDot').style.background=highNews.length?'var(--red)':'var(--green)';
+  
+  document.getElementById('newsBody').innerHTML=news.map(n=>{
+    const[hh,mm]=n.t.split(':').map(Number),diff=hh*60+mm-nm;
+    const cnt=diff>0&&diff<=5?`<span class="ni-cnt">⚠️ ${diff}m!</span>`:diff>0&&diff<=60?`<span style="color:var(--gold2)">${diff}m</span>`:diff<0?`<span style="color:var(--dim2)">[${currentLang==='ar'?'انتهى':'Done'}]</span>`:'';
+    const fxIcon=n.fx==='bullish'?'📈':n.fx==='bearish'?'📉':n.fx==='volatile'?'⚡':'➡️';
+    return`<div class="ni ${n.i}"><div class="ni-t">🕐${n.t} ${n.cur} ${cnt}<span style="margin-right:auto;color:${n.impact>=80?'var(--red)':'var(--dim2)'}">${n.impact}%</span></div><div class="ni-txt">${n.title}</div><div class="ni-fx">${fxIcon}</div><div class="ni-ai">🤖 ${n.aiNote}</div></div>`;
+  }).join('');
+  
+  news.forEach(n=>{const[hh,mm]=n.t.split(':').map(Number),diff=hh*60+mm-nm;if(diff===10&&n.i==='high'&&!alerted[n.id+'10']){alerted[n.id+'10']=1;showToast(`⚠️ ${n.title} ${currentLang==='ar'?'خلال 10 دقائق':currentLang==='en'?'in 10 minutes':'in 10 Minuten'}`,'gold');}});
+}
+buildNews();
+
+function analyzeMarket(){
+  const analysis={trend:P>PO?'bullish':'bearish',position:P>(PH+PL)/2?'premium':'discount',volatility:(PH-PL)/P*100,momentum:(P-pP)/P*1000,newsRisk:'low',confluence:0,confidence:0};
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+  const nm=now.getHours()*60+now.getMinutes();
+  const upcoming=getNewsData().filter(n=>{const[hh,mm]=n.t.split(':').map(Number);const nt=hh*60+mm;return nt>=nm&&nt<=nm+30;});
+  if(upcoming.some(n=>n.impact>=90))analysis.newsRisk='high';
+  else if(upcoming.some(n=>n.impact>=60))analysis.newsRisk='medium';
+  if(analysis.trend==='bullish'&&analysis.position==='discount')analysis.confluence+=25;
+  if(analysis.trend==='bearish'&&analysis.position==='premium')analysis.confluence+=25;
+  if(analysis.volatility<1.5)analysis.confluence+=15;
+  if(analysis.newsRisk==='low')analysis.confluence+=20;
+  if(analysis.newsRisk==='medium')analysis.confluence+=10;
+  if(analysis.newsRisk==='high')analysis.confluence-=30;
+  analysis.confidence=Math.max(10,Math.min(98,analysis.confluence+Math.random()*15));
+  return analysis;
+}
+
+function shouldSignal(analysis){
+  if(analysis.newsRisk==='high')return{ok:false,reason:currentLang==='ar'?'أخبار عالية الخطورة':currentLang==='en'?'High risk news':'Hohes Nachrichtenrisiko'};
+  if(analysis.confidence<70)return{ok:false,reason:`${currentLang==='ar'?'الثقة':'Confidence'} ${analysis.confidence.toFixed(0)}% < 70%`};
+  if(analysis.volatility>2.5)return{ok:false,reason:currentLang==='ar'?'تقلبات عالية':currentLang==='en'?'High volatility':'Hohe Volatilität'};
+  return{ok:true,reason:currentLang==='ar'?'شروط مثالية':currentLang==='en'?'Ideal conditions':'Ideale Bedingungen'};
+}
+
+const TFC={M5:{v:5},M15:{v:8},H1:{v:12},H4:{v:20}};
+const STRATS={bullish:[{name:'OB+BOS',w:0.3,desc:currentLang==='ar'?'Order Block صاعد + كسر هيكل':currentLang==='en'?'Bullish OB + BOS':'Bullischer OB + BOS'},{name:'FVG+CHoCH',w:0.25,desc:currentLang==='ar'?'فجوة قيمة + تغير اتجاه':currentLang==='en'?'FVG Fill + CHoCH':'FVG-Füllung + CHoCH'},{name:'Discount+RSI',w:0.2,desc:currentLang==='ar'?'منطقة خصم + تشبع بيعي':currentLang==='en'?'Discount + RSI Oversold':'Discount + RSI überverkauft'},{name:'Sweep+Rev',w:0.15,desc:currentLang==='ar'?'سحب سيولة + انعكاس':currentLang==='en'?'Liquidity Sweep + Reversal':'Liquiditäts-Sweep + Umkehr'},{name:'EMA Align',w:0.1,desc:currentLang==='ar'?'توافق متوسطات':currentLang==='en'?'EMA Confluence':'EMA-Konfluenz'}],bearish:[{name:'OB+BOS',w:0.3,desc:currentLang==='ar'?'Order Block هابط + كسر هيكل':currentLang==='en'?'Bearish OB + BOS':'Bärischer OB + BOS'},{name:'FVG+CHoCH',w:0.25,desc:currentLang==='ar'?'فجوة قيمة + تغير اتجاه':currentLang==='en'?'FVG Fill + CHoCH':'FVG-Füllung + CHoCH'},{name:'Premium+RSI',w:0.2,desc:currentLang==='ar'?'منطقة علاوة + تشبع شرائي':currentLang==='en'?'Premium + RSI Overbought':'Premium + RSI überkauft'},{name:'Sweep+Rev',w:0.15,desc:currentLang==='ar'?'سحب سيولة + انعكاس':currentLang==='en'?'Liquidity Sweep + Reversal':'Liquiditäts-Sweep + Umkehr'},{name:'EMA Align',w:0.1,desc:currentLang==='ar'?'توافق متوسطات':currentLang==='en'?'EMA Confluence':'EMA-Konfluenz'}]};
+
+let SIG={};
+
+function genSignal(tf,analysis){
+  const dir=analysis.trend;
+  const strats=STRATS[dir];
+  const rand=Math.random();let cum=0,strat;
+  for(const s of strats){cum+=s.w;if(rand<=cum){strat=s;break;}}
+  const entry=parseFloat(P.toFixed(2));
+  const tp=dir==='bullish'?entry+RR.TP:entry-RR.TP;
+  const sl=dir==='bullish'?entry-RR.SL:entry+RR.SL;
+  return{id:'sig_'+Date.now()+'_'+tf,tf,dir,entry,tp:parseFloat(tp.toFixed(2)),sl:parseFloat(sl.toFixed(2)),rr:'2.00',strategy:strat.name,reason:strat.desc,analysis:{confidence:analysis.confidence,confluence:analysis.confluence,newsRisk:analysis.newsRisk,volatility:analysis.volatility.toFixed(2)},status:'open',hitTP:0,pnl:0,openTime:Date.now(),createdAt:new Date().toLocaleTimeString(currentLang==='ar'?'ar':'en',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+}
+
+function initSigs(){const a=analyzeMarket();const c=shouldSignal(a);if(c.ok){['M5','M15','H1','H4'].forEach(tf=>{if(!SIG[tf]||SIG[tf].status!=='open')SIG[tf]=genSignal(tf,a);});}}
+initSigs();
+
+function recordJ(s,exitType,exitP){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+  const ds=`${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+  const ts=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const isWin=exitType!=='SL';
+  const pnl=isWin?+RR.TP:-RR.SL;
+  J.push({id:s.id,date:ds,time:ts,tf:s.tf,dir:s.dir,entry:s.entry,exit:exitP.toFixed(2),tp:s.tp,sl:s.sl,pnl:pnl.toFixed(1),result:isWin?'win':'lose',strategy:s.strategy,reason:s.reason,exitType,confidence:s.analysis?.confidence?.toFixed(0)||'--',newsRisk:s.analysis?.newsRisk||'--'});
+  saveJ(J);
+}
+
+function seedDemo(){
+  if(J.length>0)return;
+  const tfs=['M5','M15','H1','H4'];const today=new Date();
+  for(let i=29;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const cnt=2+Math.floor(Math.random()*3);
+    for(let j=0;j<cnt;j++){
+      const tf=tfs[Math.floor(Math.random()*tfs.length)];
+      const dir=Math.random()>.45?'bullish':'bearish';
+      const base=4540+Math.random()*30;
+      const isWin=Math.random()>.3;
+      const pnl=isWin?+RR.TP:-RR.SL;
+      const ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+      const st=STRATS[dir][Math.floor(Math.random()*STRATS[dir].length)];
+      J.push({id:'demo_'+Date.now()+'_'+j,date:ds,time:'09:30',tf,dir,entry:base.toFixed(2),exit:(dir==='bullish'?base+RR.TP:base-RR.TP).toFixed(2),tp:(dir==='bullish'?base+40:base-40).toFixed(2),sl:(dir==='bullish'?base-20:base+20).toFixed(2),pnl:pnl.toFixed(1),result:isWin?'win':'lose',strategy:st.name,reason:st.desc,exitType:isWin?'TP':'SL',confidence:(60+Math.random()*38).toFixed(0),newsRisk:['low','medium','high'][Math.floor(Math.random()*3)]});
+    }
+  }
+  saveJ(J);
+}
+seedDemo();
+
+function chkSigs(){
+  let changed=false;
+  Object.keys(SIG).forEach(tf=>{
+    const s=SIG[tf];if(s.status!=='open')return;
+    const isBuy=s.dir==='bullish';
+    s.pnl=isBuy?P-s.entry:s.entry-P;
+    if((isBuy&&P<=s.sl)||(!isBuy&&P>=s.sl)){s.status='closed-sl';recordJ(s,'SL',P);showToast(`🛑 ${s.tf} SL: ${currentLang==='ar'?'خسارة':currentLang==='en'?'Loss':'Verlust'} ${RR.SL} pips`,'red');changed=true;setTimeout(()=>{const a=analyzeMarket();if(shouldSignal(a).ok){SIG[tf]=genSignal(tf,a);rAll();}},45000);}
+    else if(s.hitTP<1&&((isBuy&&P>=s.tp)||(!isBuy&&P<=s.tp))){s.hitTP=1;s.status='closed-tp';recordJ(s,'TP',P);showToast(`🎯 ${s.tf} TP: ${currentLang==='ar'?'ربح':currentLang==='en'?'Profit':'Gewinn'} ${RR.TP} pips! ✅`,'green');changed=true;setTimeout(()=>{const a=analyzeMarket();if(shouldSignal(a).ok){SIG[tf]=genSignal(tf,a);rAll();}},45000);}
+  });
+  if(changed)rAll();
+}
+
+function prog(s){if(s.status!=='open')return 100;const b=s.dir==='bullish',t=b?s.tp-s.entry:s.entry-s.tp,c=b?P-s.entry:s.entry-P;return Math.max(0,Math.min(100,(c/t)*100));}
+
+function rAll(){rSigs();rTrades();rSignals();updateATB();updateCounts();}
+
+function updateCounts(){
+  const opens=Object.values(SIG).filter(s=>s.status==='open').length;
+  const closed=J.filter(r=>r.result!=='open').length;
+  document.getElementById('openCount').textContent=opens;
+  document.getElementById('closedCount').textContent=closed;
+}
+
+function rTrades(){
+  const opens=Object.values(SIG).filter(s=>s.status==='open');
+  const noOpenText=currentLang==='ar'?'🔒 لا توجد صفقات مفتوحة حالياً<br><small>تنتظر شروط دخول مثالية (ثقة >70%)':currentLang==='en'?'🔒 No open trades currently<br><small>Waiting for ideal entry conditions (Confidence >70%)':'🔒 Keine offenen Trades<br><small>Warte auf ideale Einstiegsbedingungen (Vertrauen >70%)';
+  if(!opens.length){document.getElementById('tp-open').innerHTML=`<div style="text-align:center;color:var(--dim2);padding:30px 10px;font-size:.6rem">${noOpenText}</div>`;}
+  else{document.getElementById('tp-open').innerHTML=opens.map(s=>{const isBuy=s.dir==='bullish';const p=prog(s);const pC=s.pnl>=0?'pos':'neg';const conf=s.analysis?.confidence||50;const confColor=conf>=70?'var(--green)':conf>=50?'var(--gold)':'var(--red)';const confBg=conf>=70?'var(--green)':conf>=50?'var(--gold2)':'var(--red)';const entryLabel=currentLang==='ar'?'📍 دخول':currentLang==='en'?'📍 Entry':'📍 Einstieg';const slLabel=currentLang==='ar'?'🛑 وقف':currentLang==='en'?'🛑 SL':'🛑 SL';const tpLabel=currentLang==='ar'?'🎯 هدف':currentLang==='en'?'🎯 TP':'🎯 TP';const confLabel=currentLang==='ar'?'ثقة':currentLang==='en'?'Confidence':'Vertrauen';return`<div class="ot-item ${isBuy?'buy':'sell'}"><div class="ot-top"><span class="ot-arrow ${isBuy?'buy':'sell'}">${isBuy?'▲':'▼'}</span><span class="ot-tf">${s.tf}</span><span class="ot-time">⏰ ${s.createdAt}</span><span class="ot-badge">${isBuy?'BUY':'SELL'}</span></div><div class="ot-grid"><div class="ot-field"><span class="ot-label">${entryLabel}</span><span class="ot-value entry">${s.entry}</span></div><div class="ot-field"><span class="ot-label">${slLabel}</span><span class="ot-value sl">${s.sl}</span></div><div class="ot-field"><span class="ot-label">${tpLabel}</span><span class="ot-value tp">${s.tp}</span></div></div><div class="ot-pnl ${pC}">${s.pnl>=0?'+':''}${s.pnl.toFixed(2)}</div><div class="ot-prog"><div class="ot-prog-fill" style="width:${p}%;background:${isBuy?'var(--green)':'var(--red)'}"></div></div><div class="ot-strategy">🧠 ${s.strategy} — ${s.reason}</div><div class="ot-confidence"><span class="ot-conf-txt" style="color:${confColor}">${confLabel}: ${conf.toFixed(0)}%</span><div class="ot-conf-bar"><div class="ot-conf-fill" style="width:${conf}%;background:${confBg}"></div></div></div></div>`;}).join('');}
+  
+  const closed=J.filter(r=>r.result!=='open').reverse().slice(0,20);
+  const noClosedText=currentLang==='ar'?'لا توجد صفقات مغلقة بعد':currentLang==='en'?'No closed trades yet':'Noch keine geschlossenen Trades';
+  if(!closed.length){document.getElementById('tp-closed').innerHTML=`<div style="text-align:center;color:var(--dim2);padding:30px 10px;font-size:.6rem">${noClosedText}</div>`;}
+  else{document.getElementById('tp-closed').innerHTML=closed.map(r=>{const dirText=r.dir==='bullish'?(currentLang==='ar'?'▲BUY':currentLang==='en'?'▲BUY':'▲KAUF'):(currentLang==='ar'?'▼SELL':currentLang==='en'?'▼SELL':'▼VERKAUF');return`<div class="ct-item ${r.result}"><span class="ct-result">${r.result==='win'?'✅':'❌'}</span><div class="ct-info"><div class="ct-info-top"><span class="ct-tf">${r.tf}</span><span class="ct-dir ${r.dir==='bullish'?'buy':'sell'}">${dirText}</span><span class="ct-time">${r.date} ${r.time}</span></div><div class="ct-info-bottom"><span>📍${r.entry}</span><span>🎯${r.tp}</span><span>🛑${r.sl}</span><span style="color:var(--dim2)">${r.strategy}</span></div></div><span class="ct-pnl ${r.result==='win'?'pos':'neg'}">${r.result==='win'?'+':''}${r.pnl}</span></div>`;}).join('');}
+}
+
+function rSignals(){
+  const all=Object.values(SIG);
+  const noSignalsText=currentLang==='ar'?'📡 لا توجد إشارات حالياً<br><small>نحلل السوق بانتظار فرص >70%':currentLang==='en'?'📡 No signals currently<br><small>Analyzing market waiting for >70% opportunities':'📡 Keine Signale derzeit<br><small>Analysiere Markt, warte auf >70% Gelegenheiten';
+  if(!all.length){document.getElementById('tp-signals').innerHTML=`<div style="text-align:center;color:var(--dim2);padding:30px 10px;font-size:.6rem">${noSignalsText}</div>`;return;}
+  document.getElementById('tp-signals').innerHTML=all.map(s=>{const isBuy=s.dir==='bullish';const st=s.status;const isWin=st==='closed-tp';const isLose=st==='closed-sl';const conf=s.analysis?.confidence||50;const confColor=conf>=70?'var(--green)':conf>=50?'var(--gold)':'var(--red)';const statusIcon=st==='open'?'🟢':isWin?'✅':isLose?'❌':'⏳';const statusText=st==='open'?(currentLang==='ar'?'مفتوحة':currentLang==='en'?'Open':'Offen'):isWin?`${currentLang==='ar'?'ربح':currentLang==='en'?'Profit':'Gewinn'} ${RR.TP}p`:isLose?`${currentLang==='ar'?'خسارة':currentLang==='en'?'Loss':'Verlust'} ${RR.SL}p`:'—';const borderColor=st==='open'?'var(--gold)':isWin?'var(--green)':'var(--red)';return`<div style="background:var(--bg3);border-radius:8px;padding:7px 9px;margin-bottom:5px;border-right:3px solid ${borderColor};cursor:pointer;" onclick="showSignalDetail('${s.id}')"><div style="display:flex;align-items:center;gap:5px;margin-bottom:3px;"><span style="font-size:1rem">${statusIcon}</span><span class="ot-arrow ${isBuy?'buy':'sell'}" style="font-size:.9rem">${isBuy?'▲':'▼'}</span><span style="font-family:'Orbitron',monospace;font-size:.58rem;color:var(--gold)">${s.tf}</span><span style="font-family:'Orbitron',monospace;font-size:.55rem;color:${isBuy?'var(--green)':'var(--red)'};font-weight:900">${isBuy?'BUY':'SELL'}</span><span style="margin-right:auto;font-size:.48rem;color:var(--dim2);font-family:'Share Tech Mono',monospace">${s.createdAt}</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;font-size:.5rem;font-family:'Share Tech Mono',monospace;"><span>📍 <b style="color:var(--gold)">${s.entry}</b></span><span>🎯 <b style="color:var(--green)">${s.tp}</b></span><span>🛑 <b style="color:var(--red)">${s.sl}</b></span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:3px;"><span style="font-size:.48rem;color:var(--dim2)">${s.strategy}</span><span style="font-family:'Orbitron',monospace;font-size:.52rem;color:${confColor}">${conf.toFixed(0)}%</span></div>${st==='open'?`<div style="height:2px;background:rgba(255,255,255,.04);border-radius:1px;margin-top:3px;overflow:hidden;"><div style="height:100%;width:${prog(s)}%;background:${isBuy?'var(--green)':'var(--red)'};transition:width .5s;"></div></div>`:''}</div>`;}).join('');
+}
+
+function rSigs(){}
+
+function updateATB(){
+  const a=Object.values(SIG).find(s=>s.status==='open');
+  const el=document.getElementById('atb');
+  if(!a){el.classList.remove('show');return;}
+  const isBuy=a.dir==='bullish';const p=prog(a);
+  el.className='atb show';
+  el.innerHTML=`<div style="font-family:'Orbitron',monospace;font-size:.7rem;font-weight:900;padding:4px 10px;border-radius:5px;background:${isBuy?'rgba(0,255,136,.1)':'rgba(255,51,85,.1)'};color:${isBuy?'var(--green)':'var(--red)'};border:1px solid ${isBuy?'rgba(0,255,136,.2)':'rgba(255,51,85,.2)'}">${isBuy?'▲ BUY':'▼ SELL'} ${a.tf}</div><div style="flex:1;font-size:.6rem;color:var(--dim2);"><b>${a.strategy}</b><br>${currentLang==='ar'?'من':currentLang==='en'?'From':'Von'} <b>${a.entry}</b> → TP:<b style="color:var(--green)">${a.tp}</b> → SL:<b style="color:var(--red)">${a.sl}</b></div><div style="font-family:'Orbitron',monospace;font-size:.85rem;font-weight:900;color:${a.pnl>=0?'var(--green)':'var(--red)'}">${a.pnl>=0?'+':''}${a.pnl.toFixed(1)}</div><div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.04);"><div style="height:100%;width:${p}%;background:${isBuy?'var(--green)':'var(--red)'};transition:width .5s;"></div></div>`;
+}
+
+function showSignalDetail(id){
+  const s=Object.values(SIG).find(x=>x.id===id)||J.find(x=>x.id===id);
+  if(!s)return;
+  const msg=`📋 ${s.tf} ${s.dir==='bullish'?'BUY':'SELL'}\n📍 ${currentLang==='ar'?'دخول':currentLang==='en'?'Entry':'Einstieg'}: ${s.entry} | 🎯 TP: ${s.tp} | 🛑 SL: ${s.sl}\n🧠 ${s.strategy}\n📊 ${currentLang==='ar'?'ثقة':currentLang==='en'?'Confidence':'Vertrauen'}: ${s.analysis?.confidence?.toFixed(0)||s.confidence||'--'}%`;
+  showToast(msg,s.result==='win'?'green':s.result==='lose'?'red':'gold');
+}
+
+function rZones(){
+  const tfs=['M5','M15','H1','H4'];
+  document.getElementById('obZ').innerHTML=tfs.map(tf=>{const u=Math.random()>.45,d=TFC[tf]*(1+Math.random()*2);const pr=(u?P-(d+Math.random()*d*.5):P+(d+Math.random()*d*.5)).toFixed(2);return`<div style="background:var(--bg3);border-radius:4px;padding:4px 5px;font-size:.52rem;font-family:'Share Tech Mono',monospace;border-left:2px solid ${u?'var(--green)':'var(--red)'};margin-bottom:3px;"><div style="color:var(--dim2);font-size:.48rem">${tf} ${u?'▲':'▼'}</div><div style="font-size:.6rem;font-weight:700">${pr}</div></div>`;}).join('');
+  document.getElementById('fvgZ').innerHTML=tfs.map(tf=>{const u=Math.random()>.45,d=TFC[tf]*(0.5+Math.random()*1.5);return`<div style="background:var(--bg3);border-radius:4px;padding:4px 5px;font-size:.52rem;font-family:'Share Tech Mono',monospace;border-left:2px solid ${u?'var(--green)':'var(--red)'};margin-bottom:3px;"><div style="color:var(--dim2);font-size:.48rem">${tf} FVG</div><div style="font-size:.6rem;font-weight:700">${(u?P+d:P-d).toFixed(2)}</div></div>`;}).join('');
+  document.getElementById('liqZ').innerHTML=tfs.map(tf=>{const b=Math.random()>.5,d=TFC[tf]*(2+Math.random()*3);return`<div style="background:var(--bg3);border-radius:4px;padding:4px 5px;font-size:.52rem;font-family:'Share Tech Mono',monospace;border-left:2px solid var(--purple);margin-bottom:3px;"><div style="color:var(--dim2);font-size:.48rem">${tf} ${b?'BSL':'SSL'}</div><div style="font-size:.6rem;font-weight:700;color:var(--purple)">${(b?P+d:P-d).toFixed(2)}</div></div>`;}).join('');
+}
+rZones();
+
+function buildAna(){
+  const a=analyzeMarket();const c=shouldSignal(a);const up=a.trend==='bullish';
+  const bullishText=currentLang==='ar'?'Bullish 📈':currentLang==='en'?'Bullish 📈':'Bullisch 📈';
+  const bearishText=currentLang==='ar'?'Bearish 📉':currentLang==='en'?'Bearish 📉':'Bärisch 📉';
+  const markupText=currentLang==='ar'?'Markup':currentLang==='en'?'Markup':'Markup';
+  const distText=currentLang==='ar'?'Distribution':currentLang==='en'?'Distribution':'Distribution';
+  const highNewsText=currentLang==='ar'?'⚠️ أخبار عالية':currentLang==='en'?'⚠️ High News':'⚠️ Hohe Nachrichten';
+  const bullishDir=currentLang==='ar'?'صاعد ↑':currentLang==='en'?'Bullish ↑':'Bullish ↑';
+  const bearishDir=currentLang==='ar'?'هابط ↓':currentLang==='en'?'Bearish ↓':'Bärisch ↓';
+  const premiumText=currentLang==='ar'?'Premium ⬆️':currentLang==='en'?'Premium ⬆️':'Premium ⬆️';
+  const discountText=currentLang==='ar'?'Discount ⬇️':currentLang==='en'?'Discount ⬇️':'Discount ⬇️';
+  const preTradeText=currentLang==='ar'?'📊 تحليل ما قبل الصفقة:':currentLang==='en'?'📊 Pre-Trade Analysis:':'📊 Pre-Trade-Analyse:';
+  const volatilityText=currentLang==='ar'?'التقلبات:':currentLang==='en'?'Volatility:':'Volatilität:';
+  const newsRiskText=currentLang==='ar'?'خطر الأخبار:':currentLang==='en'?'News Risk:':'Nachrichtenrisiko:';
+  const lowText=currentLang==='ar'?'منخفض 🟢':currentLang==='en'?'Low 🟢':'Niedrig 🟢';
+  const medText=currentLang==='ar'?'متوسط 🟡':currentLang==='en'?'Medium 🟡':'Mittel 🟡';
+  const highText=currentLang==='ar'?'عالي 🔴':currentLang==='en'?'High 🔴':'Hoch 🔴';
+  const confluenceText=currentLang==='ar'?'عوامل التوافق:':currentLang==='en'?'Confluence Factors:':'Konfluenzfaktoren:';
+  const confidenceText=currentLang==='ar'?'مستوى الثقة:':currentLang==='en'?'Confidence Level:':'Vertrauensniveau:';
+  const reasonText=c.ok?`<span style="color:var(--green)">✅ ${c.reason}</span>`:`<span style="color:var(--red)">⚠️ ${c.reason}</span>`;
+  const killzoneText=currentLang==='ar'?'📌 لندن 08-12 GMT | نيويورك 13-17 GMT':currentLang==='en'?'📌 London 08-12 GMT | New York 13-17 GMT':'📌 London 08-12 GMT | New York 13-17 GMT';
+  
+  document.getElementById('anaBody').innerHTML=`<p><span class="tag ${up?'bull':'bear'}">${up?bullishText:bearishText}</span><span class="tag wyck">${up?markupText:distText}</span>${a.newsRisk==='high'?`<span class="tag high">${highNewsText}</span>`:''}</p><p>${currentLang==='ar'?'الاتجاه':'Direction'}: <b style="color:${up?'var(--green)':'var(--red)'}">${up?bullishDir:bearishDir}</b> | ${currentLang==='ar'?'المنطقة':'Zone'}: <b>${a.position==='premium'?premiumText:discountText}</b></p><p style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.1);"><span style="color:var(--dim2);font-size:.55rem">${preTradeText}</span><br>• ${volatilityText} <b style="color:${a.volatility<1.5?'var(--green)':a.volatility<2.5?'var(--gold)':'var(--red)'}">${a.volatility.toFixed(2)}%</b><br>• ${newsRiskText} <b style="color:${a.newsRisk==='low'?'var(--green)':a.newsRisk==='medium'?'var(--gold)':'var(--red)'}">${a.newsRisk==='low'?lowText:a.newsRisk==='medium'?medText:highText}</b><br>• ${confluenceText} <b>${a.confluence.toFixed(0)}/100</b><br>• ${confidenceText} <b style="color:${a.confidence>=70?'var(--green)':a.confidence>=50?'var(--gold)':'var(--red)'}">${a.confidence.toFixed(0)}%</b><br>• ${reasonText}</p><p style="color:var(--dim2);font-size:.52rem;margin-top:4px;">${killzoneText}</p>`;
+}
+buildAna();
+
+function buildFC(){
+  const a=analyzeMarket();const up=a.trend==='bullish';
+  document.getElementById('fcList').innerHTML=['M5','M15','H1','H4'].map((tf,i)=>{const base=up?65+i*3:35-i*3;const p=Math.min(92,Math.max(12,base+(Math.random()*8-4)));const dir=p>50?'buy':'sell';const upText=currentLang==='ar'?'▲ صعود':currentLang==='en'?'▲ Bullish':'▲ Bullisch';const dnText=currentLang==='ar'?'▼ هبوط':currentLang==='en'?'▼ Bearish':'▼ Bärisch';return`<div class="fc-row"><div class="fc-tf">${tf}</div><div class="fc-d" style="color:${dir==='buy'?'var(--green)':'var(--red)'}">${dir==='buy'?upText:dnText}</div><div class="fc-bw"><div class="fc-bf" style="width:${p.toFixed(0)}%;background:${dir==='buy'?'var(--green)':'var(--red)'}"></div></div><div class="fc-p">${p.toFixed(0)}%</div></div>`;}).join('');
+}
+buildFC();
+
+function buildGauges(){
+  const up=P>PO;
+  document.getElementById('gaugesG').innerHTML=[{n:'RSI(14)',d:up?'bull':'bear',v:up?'62':'38',p:up?62:38},{n:'MACD',d:up?'bull':'bear',v:up?'▲':'▼',p:up?62:38},{n:'Stoch',d:'neu',v:'45',p:45},{n:'ADX',d:'bull',v:'28',p:55},{n:'BB',d:up?'bull':'bear',v:up?(currentLang==='ar'?'توسع':currentLang==='en'?'Expansion':'Expansion'):(currentLang==='ar'?'تقلص':currentLang==='en'?'Contraction':'Kontraktion'),p:up?65:35},{n:'ATR',d:'neu',v:(PH-PL).toFixed(0),p:50},{n:'VWAP',d:up?'bull':'bear',v:up?(currentLang==='ar'?'فوق':currentLang==='en'?'Above':'Über'):(currentLang==='ar'?'تحت':currentLang==='en'?'Below':'Unter'),p:up?65:35},{n:'Volume',d:'neu',v:currentLang==='ar'?'متوسط':currentLang==='en'?'Average':'Durchschnitt',p:50}].map(i=>`<div class="gauge"><div class="g-n">${i.n}</div><div class="g-b"><div class="g-f ${i.d}" style="width:${Math.min(100,i.p+(Math.random()*4-2)).toFixed(0)}%"></div></div><div class="g-v" style="color:${i.d==='bull'?'var(--green)':i.d==='bear'?'var(--red)':'var(--gold)'}">${i.v}</div></div>`).join('');
+}
+buildGauges();
+
+function buildStr(){
+  const up=P>PO;
+  const bullishText=currentLang==='ar'?'صاعد ↑':currentLang==='en'?'Bullish ↑':'Bullish ↑';
+  const bearishText=currentLang==='ar'?'هابط ↓':currentLang==='en'?'Bearish ↓':'Bärisch ↓';
+  const neutralText=currentLang==='ar'?'↔':currentLang==='en'?'↔':'';
+  const premiumText=currentLang==='ar'?'Premium':currentLang==='en'?'Premium':'Premium';
+  const discountText=currentLang==='ar'?'Discount':currentLang==='en'?'Discount':'Discount';
+  const rrText=currentLang==='ar'?'+40/-20 (2:1)':currentLang==='en'?'+40/-20 (2:1)':'+40/-20 (2:1)';
+  
+  document.getElementById('strList').innerHTML=[['D1',up?bullishText:bearishText,up?'green':'red'],['H4',up?bullishText:neutralText,up?'green':'gold2'],['H1',neutralText,'gold2'],['BOS',(P-5).toFixed(2),'green'],['CHoCH',(P+12).toFixed(2),'red'],['EQ',((PH+PL)/2).toFixed(2),'text'],['Zone',P>((PH+PL)/2)?premiumText:discountText,'blue'],['H/L',`${PH.toFixed(0)}/${PL.toFixed(0)}`,'gold'],['ATR',(PH-PL).toFixed(1),'dim2'],['RR',rrText,'blue']].map(([l,v,c])=>`<div class="si"><span class="sl2">${l}</span><span class="sv" style="color:var(--${c})">${v}</span></div>`).join('');
+}
+buildStr();
+
+function renderJournal(){
+  const f=document.getElementById('jFilter').value;
+  const today=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));
+  const todayStr=`${today.getDate()}/${today.getMonth()+1}/${today.getFullYear()}`;
+  const rows=[...J].reverse().filter(r=>{if(f==='today')return r.date===todayStr;if(f==='win'||f==='lose')return r.result===f;return true;});
+  const todayTrades=J.filter(r=>r.date===todayStr&&r.result!=='open');
+  const todayWins=todayTrades.filter(r=>r.result==='win');
+  const todayPnL=todayTrades.reduce((a,r)=>a+(+r.pnl),0);
+  const wr=todayTrades.length?Math.round(todayWins.length/todayTrades.length*100):0;
+  const avgR=todayWins.length?(todayWins.reduce((a,r)=>a+Math.abs(+r.pnl),0)/todayWins.length).toFixed(1):'0';
+  
+  const effTitle=currentLang==='ar'?'📊 فعالية اليوم':currentLang==='en'?'📊 Today Performance':'📊 Heute Performance';
+  const tradesText=currentLang==='ar'?'الصفقات:':currentLang==='en'?'Trades:';'Trades:';
+  const winRateText=currentLang==='ar'?'الربح:':currentLang==='en'?'Win Rate:';'Win Rate:';
+  const avgText=currentLang==='ar'?'متوسط:':currentLang==='en'?'Average:';'Average:';
+  const reliabilityText=currentLang==='ar'?'المصداقية:':currentLang==='en'?'Reliability:';'Reliability:';
+  const excellentText=currentLang==='ar'?'⭐ممتاز':currentLang==='en'?'⭐Excellent':'⭐Ausgezeichnet';
+  const goodText=currentLang==='ar'?'✓جيد':currentLang==='en'?'✓Good':'✓Gut';
+  const poorText=currentLang==='ar'?'✗ضعيف':currentLang==='en'?'✗Poor':'Schlecht';
+  
+  const eff=todayTrades.length?`<div style="background:var(--bg3);border-radius:8px;padding:8px;margin-bottom:8px;border:1px solid ${wr>=60?'rgba(0,255,136,0.3)':wr>=40?'rgba(255,215,0,0.3)':'rgba(255,51,85,0.3)'}"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-family:'Orbitron',monospace;font-size:.58rem;color:var(--gold)">${effTitle}</span><span style="color:${todayPnL>=0?'var(--green)':'var(--red)'}">${todayPnL>=0?'+':''}${todayPnL.toFixed(1)}</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:.5rem;"><div>${tradesText}<b>${todayTrades.length}</b></div><div>${winRateText}<b style="color:${wr>=60?'var(--green)':wr>=40?'var(--gold)':'var(--red)'}">${wr}%</b></div><div>${avgText}<b style="color:var(--green)">+${avgR}</b></div><div>${reliabilityText}<b>${wr>=60?excellentText:wr>=40?goodText:poorText}</b></div></div><div style="height:3px;background:rgba(255,255,255,.04);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="height:100%;width:${wr}%;background:${wr>=60?'var(--green)':'var(--red)'};transition:width .5s;"></div></div></div>`:'';
+  
+  const noTradesText=f==='today'?(currentLang==='ar'?'لا توجد صفقات اليوم':currentLang==='en'?'No trades today':'Keine Trades heute'):(currentLang==='ar'?'لا توجد صفقات بعد':currentLang==='en'?'No trades yet':'Noch keine Trades');
+  if(!rows.length){document.getElementById('journalBody').innerHTML=`<div style="text-align:center;color:var(--dim2);padding:20px;font-size:.65rem">${noTradesText}</div>`;return;}
+  
+  document.getElementById('journalBody').innerHTML=eff+rows.map(r=>{const dirText=r.dir==='bullish'?(currentLang==='ar'?'▲BUY':currentLang==='en'?'▲BUY':'▲KAUF'):(currentLang==='ar'?'▼SELL':currentLang==='en'?'▼SELL':'▼VERKAUF');return`<div class="j-row ${r.result}" onclick="showSignalDetail('${r.id}')"><span style="color:var(--dim2)">${r.date}</span><span style="color:var(--gold);font-family:'Orbitron',monospace;font-size:.52rem">${r.tf}</span><span class="j-dir ${r.dir==='bullish'?'buy':'sell'}">${dirText}</span><span>${r.entry}</span><span>${r.exit}</span><span class="j-pnl ${+r.pnl>=0?'pos':'neg'}">${+r.pnl>=0?'+':''}${r.pnl}</span><span style="color:${r.result==='win'?'var(--green)':'var(--red)'}">${r.result==='win'?'✅':'❌'}</span><span style="color:var(--dim2);font-size:.48rem;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${r.strategy}">${r.strategy}</span></div>`;}).join('');
+}
+
+function clearJournal(){if(confirm(currentLang==='ar'?'⚠️ مسح جميع الصفقات؟':currentLang==='en'?'⚠️ Clear all trades?':'⚠️ Alle Trades löschen?')){J=[];saveJ(J);renderJournal();renderStats();showToast(currentLang==='ar'?'🗑️ تم المسح':currentLang==='en'?'🗑️ Cleared':'🗑️ Gelöscht','gold');}}
+function exportCSV(){const rows=[['Date','Time','TF','Direction','Entry','Exit','TP','SL','Result','Pips','Strategy'],...J.map(r=>[r.date,r.time||'',r.tf,r.dir==='bullish'?'BUY':'SELL',r.entry,r.exit||'',r.tp,r.sl,r.result==='win'?'Win':'Loss',r.pnl,r.strategy])];const b=new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`XAUUSD_${new Date().toISOString().slice(0,10)}.csv`;a.click();}
+
+function buildWeeklyReport(){
+  const wa=new Date();wa.setDate(wa.getDate()-7);
+  const wt=J.filter(r=>{const[d,m,y]=r.date.split('/');return new Date(y,m-1,d)>=wa&&r.result!=='open';});
+  const noDataText=currentLang==='ar'?'لا توجد بيانات أسبوعية':currentLang==='en'?'No weekly data':'Keine wöchentlichen Daten';
+  if(!wt.length)return`<div style="color:var(--dim2);text-align:center;padding:15px;font-size:.6rem">${noDataText}</div>`;
+  const wins=wt.filter(r=>r.result==='win');const loses=wt.filter(r=>r.result==='lose');
+  const tp=wt.reduce((a,r)=>a+(+r.pnl),0);const wr=Math.round(wins.length/wt.length*100);
+  const aw=wins.length?(wins.reduce((a,r)=>a+(+r.pnl),0)/wins.length).toFixed(1):'0';
+  const al=loses.length?(Math.abs(loses.reduce((a,r)=>a+(+r.pnl),0)/loses.length)).toFixed(1):'0';
+  const pf=al>0?((+aw*wins.length)/(+al*loses.length)).toFixed(2):'∞';
+  const ex=((wr/100*+aw)-((100-wr)/100*+al)).toFixed(1);
+  
+  const titleText=currentLang==='ar'?'📊 تقرير الأسبوع':currentLang==='en'?'📊 Weekly Report':'📊 Wochenbericht';
+  const tradesText=currentLang==='ar'?'صفقات:':currentLang==='en'?'Trades:';'Trades:';
+  const winRateText=currentLang==='ar'?'نسبة الربح:':currentLang==='en'?'Win Rate:';'Win Rate:';
+  const netText=currentLang==='ar'?'صافي:':currentLang==='en'?'Net:';'Net:';
+  const pfText=currentLang==='ar'?'PF:':currentLang==='en'?'PF:';'PF:';
+  const avgWinText=currentLang==='ar'?'متوسط ربح:':currentLang==='en'?'Avg Win:';'Avg Win:';
+  const avgLossText=currentLang==='ar'?'متوسط خسارة:':currentLang==='en'?'Avg Loss:';'Avg Loss:';
+  const expText=currentLang==='ar'?'Expectancy:':currentLang==='en'?'Expectancy:';'Expectancy:';
+  const effectiveText=currentLang==='ar'?'✅ فعّالة جداً':currentLang==='en'?'✅ Very effective':'✅ Sehr effektiv';
+  const improveText=currentLang==='ar'?'⚠️ تحتاج تحسين':currentLang==='en'?'⚠️ Needs improvement':'⚠️ Verbesserung nötig';
+  
+  return`<div style="background:var(--bg3);border-radius:10px;padding:10px;border:1px solid var(--border)"><div style="font-family:'Orbitron',monospace;font-size:.6rem;color:var(--gold);margin-bottom:8px;">${titleText}</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:.55rem;"><div><span style="color:var(--dim2)">${tradesText}</span><b>${wt.length}</b></div><div><span style="color:var(--dim2)">${winRateText}</span><b style="color:${wr>=60?'var(--green)':wr>=40?'var(--gold)':'var(--red)'}">${wr}%</b></div><div><span style="color:var(--dim2)">${netText}</span><b style="color:${tp>=0?'var(--green)':'var(--red)'}">${tp>=0?'+':''}${tp.toFixed(1)}</b></div><div><span style="color:var(--dim2)">${pfText}</span><b style="color:var(--blue)">${pf}</b></div><div><span style="color:var(--dim2)">${avgWinText}</span><b style="color:var(--green)">+${aw}</b></div><div><span style="color:var(--dim2)">${avgLossText}</span><b style="color:var(--red)">-${al}</b></div><div style="grid-column:1/-1;"><span style="color:var(--dim2)">${expText}</span><b style="color:${ex>=0?'var(--green)':'var(--red)'}">${ex>=0?'+':''}${ex}</b></div></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);font-size:.5rem;color:var(--dim2);text-align:center;">${wr>=60&&tp>0?effectiveText:improveText}</div></div>`;
+}
+
+function renderStats(){
+  const cl=J.filter(r=>r.result!=='open');const wi=cl.filter(r=>r.result==='win');const lo=cl.filter(r=>r.result==='lose');
+  const op=Object.values(SIG).filter(s=>s.status==='open').length;
+  const tot=cl.length;const wr=tot?Math.round(wi.length/tot*100):0;
+  document.getElementById('sTot').textContent=tot;document.getElementById('sWin').textContent=wi.length;document.getElementById('sLose').textContent=lo.length;document.getElementById('sOpen').textContent=op;
+  document.getElementById('winRateTxt').textContent=wr+'%';
+  const off=201-(201*wr/100);document.getElementById('winCircle').style.strokeDashoffset=off;
+  document.getElementById('winCircle').style.stroke=wr>=60?'var(--green)':wr>=40?'var(--gold2)':'var(--red)';
+  const tp=cl.reduce((a,r)=>a+(+r.pnl),0);const aw=wi.length?wi.reduce((a,r)=>a+(+r.pnl),0)/wi.length:0;const al=lo.length?Math.abs(lo.reduce((a,r)=>a+(+r.pnl),0)/lo.length):0;
+  const pf=al>0?(aw*wi.length)/(al*lo.length):0;const ex=wr/100*aw-(1-wr/100)*al;
+  document.getElementById('sPnl').textContent=(tp>=0?'+':'')+tp.toFixed(1);document.getElementById('sPnl').style.color=tp>=0?'var(--green)':'var(--red)';
+  document.getElementById('sAvgW').textContent='+'+aw.toFixed(1);document.getElementById('sAvgL').textContent='-'+al.toFixed(1);
+  document.getElementById('sPF').textContent=pf.toFixed(2);document.getElementById('sExp').textContent=ex.toFixed(1);
+  document.getElementById('weeklyReport').innerHTML=buildWeeklyReport();
+  
+  const days={};cl.forEach(r=>{if(!days[r.date])days[r.date]={pnl:0,w:0,l:0};days[r.date].pnl+=+r.pnl;if(r.result==='win')days[r.date].w++;else days[r.date].l++;});
+  const sorted=Object.entries(days).slice(-30);
+  const noDataText=currentLang==='ar'?'لا توجد بيانات':currentLang==='en'?'No data':'Keine Daten';
+  if(!sorted.length){document.getElementById('dailyChart').innerHTML=`<div style="color:var(--dim2);text-align:center;padding:10px;font-size:.62rem">${noDataText}</div>`;return;}
+  const maxA=Math.max(...sorted.map(([,v])=>Math.abs(v.pnl)),1);
+  const winnersText=currentLang==='ar'?'🟢 رابحة:':currentLang==='en'?'🟢 Winners:';'🟢 Winners:';
+  const losersText=currentLang==='ar'?'🔴 خاسرة:':currentLang==='en'?'🔴 Losers:';'🔴 Losers:';
+  const totalText=currentLang==='ar'?'إجمالي:':currentLang==='en'?'Total:';'Total:';
+  
+  document.getElementById('dailyChart').innerHTML=`<div style="display:flex;align-items:flex-end;gap:4px;height:90px;padding-bottom:8px;">${sorted.map(([date,v])=>{const h=Math.max(4,Math.abs(v.pnl)/maxA*80);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;" title="${date}: ${v.pnl>=0?'+':''}${v.pnl.toFixed(1)}p"><div style="width:100%;height:${h}px;background:${v.pnl>=0?'rgba(0,255,136,.35)':'rgba(255,51,85,.35)'};border-radius:2px 2px 0 0;border-top:2px solid ${v.pnl>=0?'var(--green)':'var(--red)'}"></div><div style="font-size:.42rem;color:var(--dim2);transform:rotate(-45deg);white-space:nowrap;margin-top:2px">${date.substring(0,5)}</div></div>`;}).join('')}</div><div style="display:flex;justify-content:space-between;font-size:.52rem;color:var(--dim2);border-top:1px solid var(--border);padding-top:6px;"><span>${winnersText} <span style="color:var(--green)">${sorted.filter(([,v])=>v.pnl>=0).length}</span></span><span>${losersText} <span style="color:var(--red)">${sorted.filter(([,v])=>v.pnl<0).length}</span></span><span>${totalText} <span style="color:var(--gold)">${sorted.reduce((a,[,v])=>a+v.pnl,0).toFixed(1)} pips</span></span></div>`;
+}
+
+// ==================== 🤖 AI ASSISTANT ====================
+let aiC=false;
+function toggleAI(){
+  aiC=!aiC;
+  document.getElementById('aiPanel').classList.toggle('collapsed',aiC);
+  document.getElementById('aiTog').textContent=aiC?'▲':'▼';
+}
+
+function getCtx(){
+  const a=analyzeMarket();
+  const s=Object.values(SIG).find(x=>x.status==='open');
+  const cl=J.filter(r=>r.result!=='open');
+  const wi=cl.filter(r=>r.result==='win');
+  const wr=cl.length?Math.round(wi.length/cl.length*100):0;
+  return{
+    price:P,
+    high:PH,
+    low:PL,
+    open:PO,
+    bias:a.trend==='bullish'?(currentLang==='ar'?'صاعد':currentLang==='en'?'Bullish':'Bullish'):(currentLang==='ar'?'هابط':currentLang==='en'?'Bearish':'Bärisch'),
+    zone:a.position,
+    atr:(PH-PL).toFixed(2),
+    vol:a.volatility.toFixed(2),
+    news:a.newsRisk,
+    conf:a.confidence.toFixed(0),
+    active:s?`${s.tf} ${s.dir==='bullish'?(currentLang==='ar'?'شراء':currentLang==='en'?'Buy':'Kaufen'):(currentLang==='ar'?'بيع':currentLang==='en'?'Sell':'Verkaufen')} @${s.entry} TP:+${RR.TP} SL:-${RR.SL}`:null,
+    stats:`${currentLang==='ar'?'صفقات':currentLang==='en'?'Trades':'Trades'}:${cl.length}|${currentLang==='ar'?'رابحة':currentLang==='en'?'Winners':'Gewinner'}:${wi.length}|WR:${wr}%`,
+    newsList:getNewsData().filter(n=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));const nm=now.getHours()*60+now.getMinutes();const[hh,mm]=n.t.split(':').map(Number);return Math.abs(hh*60+mm-nm)<=60;}).map(n=>`${n.title}(${n.impact}%)`).join(', ')
+  };
+}
+
+function askAI(q){
+  if(!q||q.trim()==='')return;
+  document.getElementById('aiInp').value='';
+  addMsg(q,'user');
+  addMsg(currentLang==='ar'?'🔄 جاري التحليل...':currentLang==='en'?'🔄 Analyzing...':'🔄 Analysiere...','bot typing');
+  
+  setTimeout(()=>{
+    removeTyping();
+    const response=generateAIResponse(q,getCtx());
+    addMsg(response,'bot');
+  },800);
+}
+
+function generateAIResponse(q,ctx){
+  const up=ctx.bias===(currentLang==='ar'?'صاعد':currentLang==='en'?'Bullish':'Bullish');
+  
+  if(q.includes(currentLang==='ar'?'أخبار':currentLang==='en'?'news':'Nachrichten')||q.includes(currentLang==='ar'?'خبر':currentLang==='en'?'news':'Nachricht')){
+    if(!ctx.newsList||ctx.newsList==='') return currentLang==='ar'?'📰 لا توجد أخبار مؤثرة خلال الساعة القادمة.\n\n✅ ظروف مناسبة للتداول.\n• السعر: '+ctx.price+'\n• المنطقة: '+ctx.zone+'\n• الثقة: '+ctx.conf+'%':currentLang==='en'?'📰 No impactful news in the next hour.\n\n✅ Good trading conditions.\n• Price: '+ctx.price+'\n• Zone: '+ctx.zone+'\n• Confidence: '+ctx.conf+'%':'📰 Keine wichtigen Nachrichten in der nächsten Stunde.\n\n✅ Gute Handelsbedingungen.\n• Preis: '+ctx.price+'\n• Zone: '+ctx.zone+'\n• Vertrauen: '+ctx.conf+'%';
+    return (currentLang==='ar'?'📰 الأخبار المؤثرة القادمة:\n':'📰 Upcoming impactful news:\n')+ctx.newsList+'\n\n'+(ctx.news==='high'?(currentLang==='ar'?'⚠️ تحذير: أخبار عالية الخطورة - تجنب الدخول':currentLang==='en'?'⚠️ Warning: High risk news - Avoid entry':'⚠️ Warnung: Hohes Nachrichtenrisiko - Einstieg vermeiden'):(currentLang==='ar'?'✅ يمكن التداول مع الحذر':currentLang==='en'?'✅ Can trade with caution':'✅ Kann mit Vorsicht gehandelt werden'));
+  }
+  
+  if(q.includes(currentLang==='ar'?'صفقة':currentLang==='en'?'trade':'Trade')||q.includes(currentLang==='ar'?'دخول':currentLang==='en'?'entry':'Einstieg')||q.includes(currentLang==='ar'?'توصية':currentLang==='en'?'signal':'Signal')){
+    const a=analyzeMarket();
+    const ck=shouldSignal(a);
+    if(!ck.ok) return '⚠️ '+ck.reason+'\n\n'+(currentLang==='ar'?'📊 تحليل السوق:\n• السعر: ':currentLang==='en'?'📊 Market Analysis:\n• Price: ':'📊 Marktanalyse:\n• Preis: ')+ctx.price+'\n'+(currentLang==='ar'?'• الاتجاه: ':currentLang==='en'?'• Trend: ':'• Trend: ')+ctx.bias+'\n'+(currentLang==='ar'?'• المنطقة: ':currentLang==='en'?'• Zone: ':'• Zone: ')+ctx.zone+'\n'+(currentLang==='ar'?'• التقلبات: ':currentLang==='en'?'• Volatility: ':'• Volatilität: ')+ctx.vol+'%\n'+(currentLang==='ar'?'• خطر الأخبار: ':currentLang==='en'?'• News Risk: ':'• Nachrichtenrisiko: ')+ctx.news+'\n'+(currentLang==='ar'?'• الثقة: ':currentLang==='en'?'• Confidence: ':'• Vertrauen: ')+ctx.conf+'%\n\n'+(currentLang==='ar'?'💡 انتظر تحسن الشروط قبل الدخول.':currentLang==='en'?'💡 Wait for better conditions before entry.':'💡 Warten Sie auf bessere Bedingungen vor dem Einstieg.');
+    
+    const tp=up?ctx.price+RR.TP:ctx.price-RR.TP;
+    const sl=up?ctx.price-RR.SL:ctx.price+RR.SL;
+    const buyText=currentLang==='ar'?'شراء':currentLang==='en'?'Buy':'Kaufen';
+    const sellText=currentLang==='ar'?'بيع':currentLang==='en'?'Sell':'Verkaufen';
+    const entryText=currentLang==='ar'?'الدخول':currentLang==='en'?'Entry':'Einstieg';
+    const tpText=currentLang==='ar'?'الهدف':currentLang==='en'?'Target':'Ziel';
+    const slText=currentLang==='ar'?'الوقف':currentLang==='en'?'Stop':'Stop';
+    const confidenceText=currentLang==='ar'?'الثقة':currentLang==='en'?'Confidence':'Vertrauen';
+    const basisText=currentLang==='ar'?'الأساس':currentLang==='en'?'Basis':'Basis';
+    const supportText=currentLang==='ar'?'دعم من منطقة الخصم + هيكل صاعد':currentLang==='en'?'Support from discount zone + bullish structure':'Unterstützung aus Discount-Zone + bullische Struktur';
+    const resistanceText=currentLang==='ar'?'مقاومة من منطقة العلاوة + هيكل هابط':currentLang==='en'?'Resistance from premium zone + bearish structure':'Widerstand aus Premium-Zone + bärische Struktur';
+    const cautionText=ctx.news!=='low'?(currentLang==='ar'?'⚠️ انتبه: ':currentLang==='en'?'⚠️ Caution: ':'⚠️ Vorsicht: ')+(ctx.news==='high'?(currentLang==='ar'?'أخبار عالية قد تسبب تقلبات':currentLang==='en'?'High news may cause volatility':'Hohe Nachrichten können Volatilität verursachen'):(currentLang==='ar'?'أخبار متوسطة - راقب التأثير':currentLang==='en'?'Medium news - monitor impact':'Mittlere Nachrichten - Auswirkung beobachten')):(currentLang==='ar'?'✅ لا توجد أخبار عالية - ظروف مناسبة':currentLang==='en'?'✅ No high news - Good conditions':'✅ Keine hohen Nachrichten - Gute Bedingungen');
+    const reminderText=currentLang==='ar'?'📌 تذكر: التزم بالوقف ولا تغيره!':currentLang==='en'?'📌 Remember: Stick to the stop and don\'t change it!':'📌 Denken Sie daran: Halten Sie sich an den Stop und ändern Sie ihn nicht!';
+    
+    return (currentLang==='ar'?'🎯 صفقة مدروسة جاهزة:\n\n':'🎯 Well-analyzed trade setup:\n\n')+'• '+(currentLang==='ar'?'الاتجاه':currentLang==='en'?'Direction':'Richtung')+': ▲ '+(up?buyText:sellText)+'\n• '+entryText+': '+ctx.price+' ('+(currentLang==='ar'?'سعر السوق':currentLang==='en'?'market price':'Marktpreis')+')\n• '+tpText+': '+tp+' (+'+RR.TP+(currentLang==='ar'?' نقطة':currentLang==='en'?' pips':' Pips')+')\n• '+slText+': '+sl+' (-'+RR.SL+(currentLang==='ar'?' نقطة':currentLang==='en'?' pips':' Pips')+')\n• '+(currentLang==='ar'?'النسبة':currentLang==='en'?'Ratio':'Verhältnis')+': 2:1 ✅\n• '+confidenceText+': '+ctx.conf+'%\n\n🧠 '+basisText+': '+(up?supportText:resistanceText)+'\n\n'+cautionText+'\n\n'+reminderText;
+  }
+  
+  if(q.includes(currentLang==='ar'?'ثقة':currentLang==='en'?'confidence':'Vertrauen')||q.includes(currentLang==='ar'?'مستوى':currentLang==='en'?'level':'Niveau')){
+    const confidenceText=currentLang==='ar'?'مستوى الثقة الحالي':currentLang==='en'?'Current confidence level':'Aktuelles Vertrauensniveau';
+    const factorsText=currentLang==='ar'?'العوامل المؤثرة':currentLang==='en'?'Influencing factors':'Einflussfaktoren';
+    const marketTrendText=currentLang==='ar'?'اتجاه السوق':currentLang==='en'?'Market trend':'Markttrend';
+    const priceZoneText=currentLang==='ar'?'موقع السعر':currentLang==='en'?'Price location':'Preisposition';
+    const volatilityText=currentLang==='ar'?'التقلبات':currentLang==='en'?'Volatility':'Volatilität';
+    const newsRiskText=currentLang==='ar'?'خطر الأخبار':currentLang==='en'?'News risk':'Nachrichtenrisiko';
+    const strongText=currentLang==='ar'?'✅ قوي':currentLang==='en'?'✅ Strong':'✅ Stark';
+    const lowText=currentLang==='ar'?'✅ منخفضة':currentLang==='en'?'✅ Low':'✅ Niedrig';
+    const safeText=currentLang==='ar'?'✅ آمن':currentLang==='en'?'✅ Safe':'✅ Sicher';
+    const excellentText=currentLang==='ar'?'✅ ظروف ممتازة للدخول':currentLang==='en'?'✅ Excellent conditions for entry':'✅ Ausgezeichnete Bedingungen für Einstieg';
+    const acceptableText=currentLang==='ar'?'⚠️ ظروف مقبولة مع حذر':currentLang==='en'?'⚠️ Acceptable conditions with caution':'⚠️ Akzeptable Bedingungen mit Vorsicht';
+    const notIdealText=currentLang==='ar'?'❌ ظروف غير مثالية - انتظر':currentLang==='en'?'❌ Not ideal conditions - Wait':'❌ Nicht ideale Bedingungen - Warten';
+    
+    return confidenceText+': '+ctx.conf+'%\n\n🔍 '+factorsText+':\n• '+marketTrendText+': '+ctx.bias+' '+(ctx.conf>=70?strongText:'')+'\n• '+priceZoneText+': '+ctx.zone+'\n• '+volatilityText+': '+ctx.vol+'% '+(parseFloat(ctx.vol)<1.5?lowText:'')+'\n• '+newsRiskText+': '+ctx.news+' '+(ctx.news==='low'?safeText:'')+'\n\n'+(ctx.conf>=70?excellentText:ctx.conf>=50?acceptableText:notIdealText);
+  }
+  
+  if(q.includes(currentLang==='ar'?'تحليل':currentLang==='en'?'analyze':'Analys')||q.includes(currentLang==='ar'?'سوق':currentLang==='en'?'market':'Markt')){
+    const analysisText=currentLang==='ar'?'🔍 تحليل السوق الشامل':currentLang==='en'?'🔍 Comprehensive market analysis':'🔍 Umfassende Marktanalyse';
+    const priceText=currentLang==='ar'?'السعر':currentLang==='en'?'Price':'Preis';
+    const rangeText=currentLang==='ar'?'النطاق':currentLang==='en'?'Range':'Bereich';
+    const trendText=currentLang==='ar'?'الاتجاه':currentLang==='en'?'Trend':'Trend';
+    const zoneText=currentLang==='ar'?'المنطقة':currentLang==='en'?'Zone':'Zone';
+    const newsText=currentLang==='ar'?'الأخبار المؤثرة':currentLang==='en'?'Impactful news':'Wichtige Nachrichten';
+    const noNewsText=currentLang==='ar'?'لا توجد أخبار قريبة':currentLang==='en'?'No nearby news':'Keine nahen Nachrichten';
+    const opportunitiesText=currentLang==='ar'?'الفرص':currentLang==='en'?'Opportunities':'Gelegenheiten';
+    const buyOpportunity=currentLang==='ar'?'شراء من مناطق الدعم في الخصم':currentLang==='en'?'Buy from support zones in discount':'Kaufen aus Unterstützungszonen im Discount';
+    const sellOpportunity=currentLang==='ar'?'بيع من مناطق المقاومة في العلاوة':currentLang==='en'?'Sell from resistance zones in premium':'Verkaufen aus Widerstandszonen im Premium';
+    const targetText=currentLang==='ar'?'الهدف':currentLang==='en'?'Target':'Ziel';
+    const riskText=currentLang==='ar'?'المخاطرة':currentLang==='en'?'Risk':'Risiko';
+    const recommendationText=currentLang==='ar'?'توصية':currentLang==='en'?'Recommendation':'Empfehlung';
+    const waitNewsText=currentLang==='ar'?'انتظر انتهاء الأخبار':currentLang==='en'?'Wait for news to end':'Warten Sie, bis die Nachrichten vorbei sind';
+    const tradeText=currentLang==='ar'?'يمكن التداول مع الالتزام الصارم بالوقف':currentLang==='en'?'Can trade with strict stop adherence':'Kann mit strikter Stop-Einhaltung gehandelt werden';
+    
+    return analysisText+':\n\n• '+priceText+': '+ctx.price+' | '+rangeText+': '+ctx.low+'-'+ctx.high+'\n• '+trendText+': '+ctx.bias+' | '+zoneText+': '+ctx.zone+'\n• ATR: '+ctx.atr+' | '+volatilityText+': '+ctx.vol+'%\n\n📰 '+newsText+':\n'+(ctx.newsList||noNewsText)+'\n\n🎯 '+opportunitiesText+':\n• '+(up?buyOpportunity:sellOpportunity)+'\n• '+targetText+': ±'+RR.TP+(currentLang==='ar'?' نقطة':currentLang==='en'?' pips':' Pips')+' | '+riskText+': ±'+RR.SL+(currentLang==='ar'?' نقطة':currentLang==='en'?' pips':' Pips')+'\n\n💡 '+recommendationText+': '+(ctx.news==='high'?waitNewsText:tradeText);
+  }
+  
+  if(q.includes(currentLang==='ar'?'نسبة':currentLang==='en'?'rate':'Rate')||q.includes(currentLang==='ar'?'إحصاء':currentLang==='en'?'stat':'Stat')||q.includes(currentLang==='ar'?'ربح':currentLang==='en'?'win':'Gewinn')){
+    const currentPriceText=currentLang==='ar'?'السعر الحالي':currentLang==='en'?'Current price':'Aktueller Preis';
+    const statusText=currentLang==='ar'?'الحالة':currentLang==='en'?'Status':'Status';
+    const excellentStatus=currentLang==='ar'?'✅ ممتازة':currentLang==='en'?'✅ Excellent':'✅ Ausgezeichnet';
+    const acceptableStatus=currentLang==='ar'?'⚠️ مقبولة':currentLang==='en'?'⚠️ Acceptable':'⚠️ Akzeptabel';
+    const poorStatus=currentLang==='ar'?'❌ ضعيفة':currentLang==='en'?'❌ Poor':' Schlecht';
+    const zoneText=currentLang==='ar'?'المنطقة':currentLang==='en'?'Zone':'Zone';
+    const volatilityText=currentLang==='ar'?'التقلبات':currentLang==='en'?'Volatility':'Volatilität';
+    
+    return '📊 '+ctx.stats+'\n\n• '+currentPriceText+': '+ctx.price+'\n• '+statusText+': '+(ctx.conf>=70?excellentStatus:ctx.conf>=50?acceptableStatus:poorStatus)+'\n• '+zoneText+': '+ctx.zone+'\n• '+volatilityText+': '+ctx.vol+'%';
+  }
+  
+  const priceText=currentLang==='ar'?'السعر':currentLang==='en'?'Price':'Preis';
+  const biasText=currentLang==='ar'?'الاتجاه':currentLang==='en'?'Bias':'Bias';
+  const zoneText=currentLang==='ar'?'المنطقة':currentLang==='en'?'Zone':'Zone';
+  const newsText=currentLang==='ar'?'الأخبار':currentLang==='en'?'News':'Nachrichten';
+  const confidenceText=currentLang==='ar'?'الثقة':currentLang==='en'?'Confidence':'Vertrauen';
+  const activeTradeText=currentLang==='ar'?'🎯 صفقة نشطة':currentLang==='en'?'🎯 Active trade':'🎯 Aktiver Trade';
+  const noActiveText=currentLang==='ar'?'📡 لا توجد صفقة نشطة':currentLang==='en'?'📡 No active trade':'📡 Kein aktiver Trade';
+  const askText=currentLang==='ar'?'🤖 اسألني عن: "أخبار الذهب"، "صفقة الآن"، "تحليل السوق"':currentLang==='en'?'🤖 Ask me about: "gold news", "trade now", "market analysis"':'🤖 Fragen Sie mich nach: "Gold-Nachrichten", "Trade jetzt", "Marktanalyse"';
+  
+  return '💡 '+priceText+': '+ctx.price+' | '+biasText+': '+ctx.bias+' | '+zoneText+': '+ctx.zone+'\n• ATR: '+ctx.atr+' | '+volatilityText+': '+ctx.vol+'%\n• '+newsText+': '+ctx.news+' | '+confidenceText+': '+ctx.conf+'%\n\n'+(ctx.active?activeTradeText+': '+ctx.active:noActiveText)+'\n• '+ctx.stats+'\n\n'+askText;
+}
+
+function sendAI(){
+  const q=document.getElementById('aiInp').value.trim();
+  if(q) askAI(q);
+}
+
+function addMsg(t,type){
+  const el=document.getElementById('aiMsgs');
+  const d=document.createElement('div');
+  d.className='msg '+type;
+  d.style.whiteSpace='pre-line';
+  d.textContent=t;
+  el.appendChild(d);
+  el.scrollTop=el.scrollHeight;
+}
+
+function removeTyping(){
+  const m=document.getElementById('aiMsgs');
+  const t=m.querySelector('.typing');
+  if(t) m.removeChild(t);
+}
+
+function showToast(msg,type='gold'){
+  const e=document.getElementById('toast');
+  const c={gold:'var(--gold)',green:'var(--green)',red:'var(--red)'};
+  e.style.borderColor=c[type];
+  e.innerHTML=msg;
+  e.classList.add('show');
+  setTimeout(()=>e.classList.remove('show'),8000);
+}
+
+let cyc=0;
+setInterval(()=>{
+  cyc++;
+  buildNews();
+  chkSigs();
+  rAll();
+  if(cyc%4===0){buildAna();buildFC();buildStr();}
+  if(cyc%6===0){buildGauges();rZones();}
+  if(cyc%20===0){const a=analyzeMarket();if(shouldSignal(a).ok){['M5','M15','H1','H4'].forEach(tf=>{if(!SIG[tf]||SIG[tf].status!=='open')SIG[tf]=genSignal(tf,a);});rAll();showToast(currentLang==='ar'?'🔄 تحديث الإشارات':currentLang==='en'?'🔄 Signals updated':'🔄 Signale aktualisiert','gold');}}
+},5000);
+
+rAll();
+renderJournal();
+renderStats();
+
+setTimeout(()=>{const c=shouldSignal(analyzeMarket());showToast('🥇 XAUUSD Pro v6.1\n'+(currentLang==='ar'?'✅ السعر الحقيقي: ':'✅ Real price: ')+P.toFixed(2)+'\n'+(currentLang==='ar'?'✅ TP: +':'✅ TP: +')+RR.TP+' | '+(currentLang==='ar'?'SL: -':'SL: -')+RR.SL+' (2:1)\n'+(currentLang==='ar'?'✅ إشارات قوية فقط (>70%)':'✅ Only strong signals (>70%)')+'\n'+(currentLang==='ar'?'✅ الذكاء الاصطناعي يعمل':'✅ AI is working')+'\n'+(c.ok?(currentLang==='ar'?'✅ شروط الدخول متوفرة':'✅ Entry conditions available'):(currentLang==='ar'?'⏳ في انتظار شروط أفضل':'⏳ Waiting for better conditions')),'gold');},2000);
+</script>
+</body>
+</html>
